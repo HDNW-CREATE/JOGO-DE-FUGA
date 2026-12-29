@@ -103,11 +103,18 @@ export class Relevo {
       const cid = [0.12, 0.13, 0.13, 0.13, 0.13, 0.13, 0.13];
       const at = Math.max(0, this.atalho[i]! * sinal), ofi = Math.max(0, this.oficina[i]! * sinal);
       const naPonte = this.ponte[i]!, noTunel = this.tunel[i]!;
+      let boca = 0;
+      if (!noTunel) for (let j = 1; j <= 22 && !boca; j++) if (this.tunel[i + j] || this.tunel[i - j]) boca = 1 - (j - 1) / 22;
       for (let c = 0; c < NC; c++) {
         let h = cer[c]! * w[0]! + ser[c]! * w[1]! + mat[c]! * w[2]! + cid[c]! * w[3]!;
         if (at > 0) h = h * (1 - at) + (c <= 3 ? [0, 0, 0, 0.35][c]! : h) * at;
         if (ofi > 0) h = h * (1 - ofi) + (c <= 3 ? [0, 0, 0, 0.1][c]! : h) * ofi;
         if (noTunel) h = [0, 0, 9, 13, 18, 24, 32][c]!;
+        else if (boca > 0 && c >= 2) {
+          // o morro do túnel cresce aos poucos: longe da pista começa antes
+          const sub = suave(0, 1, limitar((boca - [0, 0, 0.82, 0.55, 0.30, 0.1, 0][c]!) / (1 - [0, 0, 0.82, 0.55, 0.30, 0.1, 0][c]!), 0, 1));
+          h += ([0, 0, 9, 13, 18, 24, 32][c]! - h) * sub;
+        }
         if (naPonte) h = c === 0 ? 0 : -13;
         this.h[(i * 2 + l) * NC + c] = h;
       }

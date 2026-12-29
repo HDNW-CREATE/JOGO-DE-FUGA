@@ -62,7 +62,7 @@ export class Particulas {
   }
   passo(dt: number, molhado: number): void {
     let n = 0;
-    for (let i = 0; i < this.max; i++) {
+    for (let i = 0; i < this.N; i++) {
       if (this.vida[i]! <= 0) continue;
       this.vida[i]! -= dt;
       n++;
@@ -84,7 +84,7 @@ export class Particulas {
   }
   desenhar(lote: Lote, est: Estrada, luz: Luz, marcas: Marcas, forca: number): void {
     const f0 = marcas.fig;
-    for (let i = 0; i < this.max; i++) {
+    for (let i = 0; i < this.N; i++) {
       const v = this.vida[i]!;
       if (v <= 0 || !est.por(this.s[i]!, this.x[i]!) || est.pZ < 1.5) continue;
       const tp = this.tipo[i]!, j = JEITO[tp]!, f = f0[j[0]]!;

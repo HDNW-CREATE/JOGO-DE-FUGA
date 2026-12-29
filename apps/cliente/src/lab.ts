@@ -41,7 +41,7 @@ w["cenario"] = (o: { s: number; lado?: "fugitivo" | "policia"; passos?: number; 
     for (const e of m.eventos) cena.evento(e, eu.id, m);
     m.eventos.length = 0;
     tempo += 1 / 60;
-    if (i > (o.passos ?? 30) - 40) cena.desenhar({ mundo: m, eu, alfa: 1, dt: 1 / 60, tempo, olharTras: !!o.tras, mira: [], guiaX: -99 });
+    if (i > (o.passos ?? 30) - 40) cena.desenhar({ mundo: m, eu, alfa: 1, dt: 1 / 60, tempo, olharTras: !!o.tras, mira: [], desvioS: 0, desvioX: 0, guiaX: -99 });
   }
   w["m"] = m;
   return { carro: cena.carroTela, s: eu.s, trecho: m.pista.trecho(eu.s) };

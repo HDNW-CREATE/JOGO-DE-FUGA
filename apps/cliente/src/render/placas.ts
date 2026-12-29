@@ -431,6 +431,49 @@ export function desenharPlacas(nomeDivisa = "DIVISA"): Placas {
     forma([[d + 4, e + 4], [d + 80, e + 4], [d + 42, e + 54]], "#fff");
     forma([[d + 20, e + 13], [d + 64, e + 13], [d + 42, e + 41]], "#d81e1e");
   }
+  // adesivos do carro (só enfeite)
+  for (let k = 1; k <= 5; k++) {
+    const [x, y] = vaga(`adesivo${k}`, 72, 72, 240, 36, 36);
+    const m = x + 36, n = y + 36;
+    c.beginPath();
+    c.arc(m, n, 34, 0, 7);
+    c.fillStyle = "#f4f1e6";
+    c.fill();
+    c.beginPath();
+    c.arc(m, n, 30, 0, 7);
+    c.fillStyle = ["", "#0e5a3c", "#1d2124", "#2b5f86", "#5a2f7a", "#c33a1c"][k]!;
+    c.fill();
+    if (k === 1) {
+      const p: number[][] = [];
+      for (let i = 0; i < 10; i++) {
+        const r = i % 2 ? 10 : 24, a = (i * Math.PI) / 5 - Math.PI / 2;
+        p.push([m + Math.cos(a) * r, n + Math.sin(a) * r]);
+      }
+      forma(p, "#f7c21a");
+    } else if (k === 2) forma([[m + 6, n - 24], [m - 14, n + 4], [m - 1, n + 4], [m - 7, n + 24], [m + 14, n - 6], [m + 1, n - 6]], "#f7c21a");
+    else if (k === 3) {
+      forma([[m - 26, n + 14], [m - 12, n - 8], [m - 2, n - 8], [m + 4, n + 2], [m + 10, n - 14], [m + 18, n - 14], [m + 27, n + 14]], "#f4f1e6");
+      forma([[m - 26, n + 14], [m + 27, n + 14], [m + 18, n + 22], [m - 18, n + 22]], "#f29a3c");
+    } else if (k === 4) {
+      for (let i = 0; i < 5; i++) {
+        const a = (i * Math.PI * 2) / 5 - Math.PI / 2;
+        c.beginPath();
+        c.arc(m + Math.cos(a) * 13, n + Math.sin(a) * 13, 10, 0, 7);
+        c.fillStyle = "#ffcf2e";
+        c.fill();
+      }
+      c.beginPath();
+      c.arc(m, n, 6, 0, 7);
+      c.fillStyle = "#c9601a";
+      c.fill();
+    } else {
+      c.fillStyle = "#fff";
+      c.font = '700 44px "Barlow Condensed", sans-serif';
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      c.fillText("14", m, n + 3);
+    }
+  }
   // cabo do gancho e faixa de cor lisa
   {
     const [x, y] = vaga("cabo", 16, 64, 64, 8, 0);

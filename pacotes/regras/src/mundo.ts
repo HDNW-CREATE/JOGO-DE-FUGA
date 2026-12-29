@@ -6,7 +6,7 @@ import { passoFuncoes, usarFuncao } from "./policia.ts";
 import { Cerebro, pensar } from "./robos.ts";
 import { Sorteio, misturar } from "./sorteio.ts";
 import { passoTransito, type Carro } from "./transito.ts";
-import { DADOS_TRANSITO, ITENS, TRANSITO, comandoVazio, limitar, type Comando, type Evento, type Fim, type Lado, type Modo, type Nivel, type Obstaculo, type TipoEvento, type TipoObst } from "./tipos.ts";
+import { DADOS_TRANSITO, ITENS, TRANSITO, comandoVazio, limitar, suave, type Comando, type Evento, type Fim, type Lado, type Modo, type Nivel, type Obstaculo, type TipoEvento, type TipoObst } from "./tipos.ts";
 import { Veiculo } from "./veiculo.ts";
 
 export interface Dinamico extends Obstaculo {
@@ -681,7 +681,7 @@ export class Mundo {
       if (d < B.cerco.distancia && Math.abs(f.x - v.x) < B.cerco.lateral && v.tRodopio <= 0) perto++;
     }
     const antes = this.cerco;
-    if (perto > 0) this.cerco = Math.min(100, this.cerco + B.cerco.ganho[Math.min(3, perto)]! * dt);
+    if (perto > 0) this.cerco = Math.min(100, this.cerco + B.cerco.ganho[Math.min(3, perto)]! * suave(B.cerco.largada[0]!, B.cerco.largada[1]!, this.tempo) * dt);
     else this.cerco = Math.max(0, this.cerco - B.cerco.queda * dt);
     const nf = this.cerco >= B.cerco.alerta2 ? 2 : this.cerco >= B.cerco.alerta1 ? 1 : 0;
     if (nf !== this.nivelFaixa) {

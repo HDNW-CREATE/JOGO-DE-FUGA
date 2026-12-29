@@ -30,6 +30,7 @@ export class Cerebro {
   constructor(public nivel: Nivel, semente: number) {
     this.sorte = new Sorteio(semente);
     this.tPoder = this.sorte.entre(1, 3);
+    this.tAtaque = -B.robos[nivel].folga * this.sorte.entre(0.8, 1.2); // deixa o fugitivo largar
   }
 }
 

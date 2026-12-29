@@ -88,6 +88,9 @@ export const TINTAS_TRANSITO: readonly (readonly [number, number, number])[] = [
 ];
 const RASTROS: readonly (readonly [number, number, number])[] = [[0.35, 0.68, 1.0], [1.0, 0.45, 0.12], [0.30, 1.0, 0.45], [0.92, 0.30, 0.95], [1.0, 0.86, 0.25]];
 
+/** cor do friso do pneu */
+const PNEUS: readonly (readonly [number, number, number])[] = [[1, 1, 1], [1, 0.22, 0.16], [1, 1, 1], [0.25, 0.95, 0.5], [1, 0.78, 0.15]];
+
 export class Carros {
   /** cores vindas de configuracao.json */
   cores: [number, number, number][] = [];
@@ -128,7 +131,8 @@ export class Carros {
     this.sujo = c.sujo;
     const nivel = v.resist <= 0 || v.tDestruido > 0 ? 2 : v.resist / v.dados.resistencia > 0.66 ? 0 : v.resist / v.dados.resistencia > 0.33 ? 1 : 2;
     const tinta = v.fug ? this.cores[c.visual.cor % this.cores.length]! : ([0.08, 0.085, 0.095] as const);
-    const corBase = rgba(1, 1, 0, alfa), corTopo = rgba(1, 1, 1, alfa);
+    const fx = v.fug ? c.visual.faixa * 0.1 : 1;
+    const corBase = rgba(fx, 1, 0, alfa), corTopo = rgba(fx, 1, 1, alfa);
     const luzC = luz.cor(0.92);
     lote.cor = 0xffffffff;
     lote.luz = luzC;
@@ -178,13 +182,23 @@ export class Carros {
     const usaGrande = this.grande && nivel === 0 && euMesmo;
     const f = this.fig[usaGrande ? `${tipoCarro}_g_${i}` : `${tipoCarro}_d${nivel}_${i}`]!;
     // as rodas ficam no chão e atrás da lataria
-    lote.cor = corTopo;
+    const pn = PNEUS[v.fug ? c.visual.roda % PNEUS.length : 0]!;
+    lote.cor = rgba(pn[0], pn[1], pn[2], alfa);
+    if (v.fug && c.visual.roda > 0) lote.luz = luz.cor(2.1);
     this.poe(lote, this.fig[`${tipoCarro}_roda${roda}_${i}`]!, X, Y, z, 0, TIPO.objeto, z + 0.004, Yc);
+    lote.luz = luzC;
     lote.g = usaGrande ? (v.fug ? (i < 4 ? 3 : 5) : i < 4 ? 7 : 9) : 1;
     this.poe(lote, f, X, Y, z, ang, TIPO.carro, z, Yc, dy);
     lote.corAltura(corBase, corTopo);
     lote.g = 1;
     this.sujo = 0;
+    if (v.fug && c.visual.adesivo > 0 && z < 60) {
+      const ad = this.fig[`adesivo${c.visual.adesivo}`];
+      if (ad) {
+        lote.cor = rgba(1, 1, 1, alfa * 0.94);
+        this.poe(lote, ad, X - 0.40 + (i - 3) * 0.03, Y + 1.02, z, ang, TIPO.objeto, z - 0.003, Yc, dy);
+      }
+    }
     // lanternas acesas à noite, freio mais forte
     const lan = Math.max(luz.pal.farol * 0.42, c.freio);
     if (lan > 0.02) {

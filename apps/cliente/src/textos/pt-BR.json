@@ -2,5 +2,96 @@
   "placas": {
     "avisos": ["", "PEDRAS", "LOMBADA", "FIO CAÍDO", "ATALHO", "OFICINA", "NEBLINA", "VENTO", "TÚNEL"],
     "paineis": [["SERRA AZUL", "12 km"], ["MIRANTE", "PRÓXIMA SAÍDA"], ["DIVISA", "SIGA EM FRENTE"], ["PONTE", "900 m"]]
-  }
+  },
+  "geral": {
+    "voltar": "Voltar", "fechar": "Fechar", "continuar": "Continuar", "cancelar": "Cancelar", "sim": "Sim", "nao": "Não", "ligado": "Ligado", "desligado": "Desligado", "ok": "Certo",
+    "kmh": "km/h", "km": "km", "m": "m", "ms": "ms", "fichas": "fichas", "pontos": "pontos", "robo": "Robô", "voce": "você", "carregando": "Carregando a estrada", "toque": "Toque para começar", "tecla": "Clique ou aperte uma tecla para começar"
+  },
+  "abertura": { "chamada": "Quatro faixas, quatorze quilômetros e a polícia no retrovisor.", "erroGrafico": "Este navegador não conseguiu abrir os gráficos do jogo. Atualize o navegador ou tente o Chrome, o Edge, o Firefox ou o Safari mais novo.", "erroArquivo": "Um arquivo do jogo não carregou. Confira a conexão e tente de novo.", "tentar": "Tentar de novo" },
+  "menu": {
+    "jogar": "Jogar sozinho", "online": "Jogar online", "treino": "Treino", "garagem": "Garagem", "funcoes": "Funções da polícia", "ranking": "Ranking", "config": "Configurações",
+    "desafios": "Desafios de hoje", "desafioFeito": "Feito", "primeira": "Primeira vez? Comece pelo treino: são dois minutos.", "semServidor": "Aberto sem servidor: só dá para jogar sozinho.", "telaCheia": "Tela cheia", "instalar": "Para jogar em tela cheia no iPhone: toque em Compartilhar e depois em Adicionar à Tela de Início."
+  },
+  "lado": {
+    "titulo": "De que lado você está?", "fugitivo": "Fugitivo", "policia": "Polícia", "fugTexto": "Chegue à divisa. Desvie, pegue itens e use o nitro na hora certa.", "polTexto": "Cerque o fugitivo antes da divisa. Trabalhe em equipe e use suas 4 funções.",
+    "nivel": "Dificuldade dos robôs", "facil": "Fácil", "normal": "Normal", "dificil": "Difícil", "facilTexto": "Eles demoram a reagir.", "normalTexto": "Perseguição equilibrada.", "dificilTexto": "Eles jogam em equipe e erram pouco.", "comecar": "Começar corrida", "contra": "contra 3 viaturas robôs", "comEquipe": "com 2 viaturas robôs ao seu lado"
+  },
+  "garagem": {
+    "titulo": "Garagem", "cor": "Cor", "faixa": "Faixas", "roda": "Pneus", "rastro": "Rastro do nitro", "adesivo": "Adesivo", "so": "Tudo aqui é só visual: nenhum enfeite deixa o carro mais rápido.", "usar": "Usar", "usando": "Usando", "comprar": "Liberar", "falta": "Faltam", "seu": "Suas fichas",
+    "faixas": ["Grafite", "Branca", "Amarela", "Vermelha", "Verde", "Sem faixa"], "rodas": ["Preto", "Friso vermelho", "Friso branco", "Friso verde", "Friso amarelo"], "rastros": ["Azul", "Laranja", "Verde", "Lilás", "Dourado"], "adesivos": ["Nenhum", "Estrela", "Raio", "Serra", "Ipê", "Quatorze"]
+  },
+  "funcoes": {
+    "titulo": "Escolha 4 funções", "ajuda": "Cada função gasta energia e tem tempo de recarga. Toda função tem um jeito de escapar.", "energia": "energia", "recarga": "recarga", "escapa": "Como o fugitivo escapa", "escolhidas": "Escolhidas", "salvar": "Salvar", "trocar": "Você já tem 4. Tire uma para colocar outra.",
+    "nomes": ["Turbo", "Toque de parada", "Tapete de pregos", "Bloqueio", "Helicóptero", "Drone", "Pulso eletrônico", "Gancho", "Reforço", "Barreira móvel", "Corredor verde", "Blindagem tática"],
+    "curtos": ["Turbo", "Toque", "Pregos", "Bloqueio", "Heli", "Drone", "Pulso", "Gancho", "Reforço", "Barreira", "Corredor", "Blindagem"],
+    "textos": [
+      "Arrancada de 2,5 s até 270 km/h.",
+      "Encosta na traseira de lado e faz o fugitivo rodar.",
+      "Tapete que fura os pneus, colocado bem à frente do fugitivo.",
+      "Duas viaturas fecham a pista e deixam uma passagem.",
+      "Holofote do alto mostra o fugitivo para toda a equipe por 10 s.",
+      "Apaga o próximo item da pista antes do fugitivo.",
+      "Mira por um instante e corta o nitro dele por 3 s.",
+      "Cabo que prende e puxa o fugitivo por 2,5 s.",
+      "Chama mais uma viatura robô por 15 s.",
+      "Cavaletes que caem na pista e mudam o caminho.",
+      "O trânsito abre passagem para a polícia por 5 s.",
+      "Protege sua viatura de batidas e óleo por 5 s."
+    ],
+    "escapes": ["Ande no vácuo de caminhões e use nitro.", "Freie ou mude de faixa no aviso.", "Desvie pela parte livre ou use blindagem.", "Passe pela abertura, marcada com setas.", "Túnel, fumaça e bloqueador escondem você.", "Pegue o item antes ou troque de rota.", "Saia do quadrado amarelo antes de fechar.", "Faça zigue-zague ou acerte a viatura.", "Vai embora sozinha: ganhe distância.", "As luzes piscam antes de valer.", "Também abre caminho para você.", "Espere passar: dura pouco."]
+  },
+  "itens": {
+    "nomes": ["", "Nitro", "Blindagem", "Reparo", "Fumaça", "Óleo", "Pulso elétrico", "Ímã", "Todo-terreno", "Bloqueador", "Isca", "Nitro reforçado", "Reflexo"],
+    "curtos": ["", "Nitro", "Blinda", "Reparo", "Fumaça", "Óleo", "Pulso", "Ímã", "Terreno", "Bloqueio", "Isca", "Nitro+", "Reflexo"],
+    "textos": ["", "Enche mais da metade da barra.", "6 s sem levar dano.", "Recupera 35 de resistência.", "Cortina que esconde você.", "Mancha que faz a viatura deslizar.", "Desliga as funções de quem está perto.", "Puxa fichas e itens.", "Lama, areia e terra não seguram.", "Some do radar por 7 s.", "Um segundo carro engana o radar.", "Empurra mais e por mais tempo.", "Mais tempo para pensar."]
+  },
+  "sala": {
+    "titulo": "Jogar online", "rapida": "Partida rápida", "rapidaTexto": "Procura gente por até 12 s e completa com robôs.", "criar": "Criar sala privada", "criarTexto": "Gera um código para seus amigos entrarem.", "entrar": "Entrar com código", "codigo": "Código da sala", "apelido": "Seu apelido", "apelidoDica": "Até 14 letras. Não use seu nome completo.",
+    "modo": "Modo", "operacao": "Operação", "operacaoTexto": "1 fugitivo contra até 3 policiais", "duelo": "Duelo", "dueloTexto": "2 jogadores, depois trocam de lado", "desejo": "Quero ser", "tanto": "Tanto faz", "conectando": "Conectando…",
+    "naoAchou": "Não achei essa sala. Confira o código de 5 letras.", "cheia": "Essa sala está cheia ou a corrida já começou.", "falhou": "Não consegui falar com o servidor. Veja se o jogo foi aberto pelo iniciador.", "espera": "Sala de espera", "copiar": "Copiar link", "copiado": "Link copiado", "compartilhar": "Compartilhar", "qr": "Aponte a câmera do celular para entrar",
+    "pronto": "Estou pronto", "prontos": "Pronto", "esperando": "Esperando", "comecar": "Começar já com robôs", "sair": "Sair da sala", "dono": "dono da sala", "procurando": "Procurando jogadores", "completa": "Quem faltar vira robô", "vaga": "Vaga livre (robô)", "soVoce": "Mande o link para alguém entrar ou comece com robôs.", "sorteio": "Se dois quiserem o mesmo lado, o jogo sorteia e troca na revanche."
+  },
+  "corrida": {
+    "divisa": "Divisa", "cerco": "Cerco", "resist": "Resistência", "nitro": "Nitro", "energia": "Energia", "sirene": "Sirene", "holofote": "Holofote", "tras": "Atrás", "freio": "Freio", "mensagem": "Rádio", "pausa": "Pausa", "vazio": "vazio", "pronto": "pronto", "alvo": "Alvo", "mira": "Solte para usar. Arraste para fora para cancelar.",
+    "largada": "Vai!", "prepare": "Prepare-se", "parado": "Carro parado: acelere!", "semPainel": "Painel sem energia", "reflexo": "Reflexo ligado", "marcado": "Alvo marcado", "robo": "Um robô está dirigindo para você",
+    "trechos": ["Cerrado", "Serra", "Mata", "Ponte e cidade"],
+    "cercoAlerta": ["", "Cerco em 50%: abra distância", "Cerco em 80%: fuja agora!"],
+    "cercoPolicia": ["", "Cerco em 50%: continue colado", "Cerco em 80%: não solte!"],
+    "avisos": ["", "Viatura vai tocar na traseira: mude de faixa!", "Pregos à frente", "Bloqueio à frente: procure as setas", "Helicóptero no alto", "Drone vai apagar um item", "Pulso mirando: saia do quadrado", "Gancho: faça zigue-zague", "Reforço chegando", "Cavaletes caindo à frente", "Corredor verde: trânsito abrindo", ""],
+    "perigos": { "pedraCaindo": "Pedra caindo", "fio": "Choque: sem nitro por 2 s", "destruido": "Viatura destruída: volta em 4 s", "voltou": "De volta à perseguição", "oficina": "Oficina: carro reparado", "quase": "Passou raspando!", "vacuo": "Vácuo: nitro enchendo", "itemApagado": "O drone apagou um item", "escudo": "A blindagem segurou", "pregos": "Pneus furados", "reparou": "Carro reparado", "cheio": "Mochila cheia" },
+    "acertou": "Acertou", "escapou": "Ele escapou", "escapei": "Você escapou",
+    "negado": ["", "Falta energia", "Ainda recarregando", "Longe demais", "Sem lugar seguro para colocar"], "semItem": "Espaço vazio",
+    "falas": ["Fecha a esquerda!", "Fecha a direita!", "Vou usar pregos!", "Colem nele!", "Boa, equipe!"], "falasTitulo": "Mensagem para a equipe",
+    "radio": ["Central, em perseguição.", "Alvo na mira.", "Apoio a caminho.", "Alvo perdido de vista.", "Mantenham distância segura."]
+  },
+  "treino": {
+    "titulo": "Treino", "pular": "Pular treino", "fim": "Treino completo", "fimTexto": "Você já sabe o que precisa. A divisa espera por você.", "deNovo": "Treinar de novo",
+    "passosPC": ["Acelere com {acelerar} e vire com {esquerda} e {direita}.", "Cones tiram pouco. Barreiras tiram muito: desvie.", "Passe pelas placas azuis para guardar itens. Use com {uso1}, {uso2} e {uso3}.", "Segure {nitro} para o nitro. Ele enche quando você passa raspando nos carros.", "Lama, água e areia mudam o volante. Entre devagar ou desvie.", "Olhe para trás com {tras} e freie com {frear}.", "Ande atrás de um caminhão por 1 s: o vácuo enche o nitro.", "Rampa à frente. Na oficina, passe abaixo de 90 km/h para reparar."],
+    "passosCelular": ["O carro acelera sozinho. Arraste o polegar esquerdo para virar.", "Cones tiram pouco. Barreiras tiram muito: desvie.", "Passe pelas placas azuis para guardar itens e toque no botão para usar.", "Segure o botão grande para o nitro. Ele enche quando você passa raspando nos carros.", "Lama, água e areia mudam o volante. Desvie ou use o freio.", "Toque em Atrás para ver quem vem. O freio fica ao lado do nitro.", "Ande atrás de um caminhão por 1 s: o vácuo enche o nitro.", "Rampa à frente. Na oficina, passe abaixo de 90 km/h para reparar."]
+  },
+  "pausa": { "titulo": "Pausa", "continuar": "Continuar", "recomecar": "Recomeçar", "config": "Configurações", "sair": "Sair da corrida", "online": "A corrida online não para: um robô dirige enquanto este menu está aberto." },
+  "resultado": {
+    "venceu": "Você venceu", "perdeu": "Você perdeu", "motivos": { "divisa": "O fugitivo cruzou a divisa.", "cerco": "O cerco fechou.", "destruido": "O carro em fuga não aguentou.", "parado": "O fugitivo parou e foi alcançado.", "desistiu": "A corrida foi encerrada." },
+    "tempo": "Tempo", "distancia": "Distância", "pontos": "Pontos", "fichas": "Fichas", "recorde": "Novo recorde!", "deNovo": "Jogar de novo", "trocar": "Trocar de lado", "revanche": "Revanche", "esperandoRev": "Esperando os outros…", "menu": "Menu", "rodada2": "Agora os lados se invertem. Próxima corrida já vai começar.", "total": "Total", "placar": "Placar"
+  },
+  "ranking": { "titulo": "Ranking da semana", "vazio": "Ninguém correu online nesta semana. A primeira vaga está livre.", "sem": "O ranking precisa do servidor do jogo.", "nome": "Apelido", "pontos": "Pontos", "tempo": "Tempo", "distancia": "Distância", "resultado": "Resultado", "venceu": "Venceu", "perdeu": "Perdeu", "meus": "Seus recordes neste aparelho", "corridas": "Corridas", "vitorias": "Vitórias" },
+  "config": {
+    "titulo": "Configurações", "abas": { "controles": "Controles", "tela": "Imagem", "som": "Som", "conforto": "Conforto" },
+    "layout": "Interface", "auto": "Automática", "pc": "PC", "celular": "Celular", "camera": "Câmera", "perto": "Perto", "normal": "Normal", "longe": "Longe", "qualidade": "Qualidade da imagem", "alta": "Alta", "media": "Média", "baixa": "Leve", "fps": "Mostrar quadros por segundo",
+    "geral": "Volume geral", "musica": "Música", "efeitos": "Efeitos", "sirene": "Sirene",
+    "tremor": "Tremor da câmera nas batidas", "menosMov": "Menos movimento", "menosMovTexto": "Sem tremor, sem inclinação e com pouco desfoque.", "seguir": "Seguir o sistema", "sireneFixa": "Luzes da sirene sem piscar", "daltonico": "Modo para daltônicos", "daltonicoTexto": "Usa formas, listras e texto além das cores.", "escala": "Tamanho da interface",
+    "direcao": "Modo de direção", "volante": "Volante deslizante", "lados": "Dois lados", "inclinacao": "Inclinar o aparelho", "volanteTexto": "Arraste o polegar esquerdo para os lados.", "ladosTexto": "Segure a metade esquerda ou a direita da área.", "inclinacaoTexto": "Vire o aparelho como um volante.",
+    "sens": "Sensibilidade", "ajuda": "Ajuda leve de direção", "canhoto": "Modo canhoto", "vibrar": "Vibração", "calibrar": "Calibrar posição atual", "calibrado": "Posição calibrada", "editar": "Mover e mudar o tamanho dos botões", "testar": "Teste aqui", "semInclinacao": "Não deu para usar a inclinação neste aparelho ou endereço. Voltei para o volante deslizante.",
+    "teclas": "Teclas", "tecla1": "Principal", "tecla2": "Outra", "aperte": "Aperte uma tecla…", "restaurar": "Voltar ao padrão", "autoAcel": "Acelerar sozinho no PC", "controle": "Controle de videogame", "controleTexto": "Analógico esquerdo vira, gatilhos aceleram e freiam. A: nitro. B: freio de mão. X, Y, RB, LB: itens ou funções. Direcional: sirene, holofote e rádio. R3: olhar para trás. Start: pausa.", "controleSim": "Controle ligado", "controleNao": "Nenhum controle ligado",
+    "acoes": { "esquerda": "Virar à esquerda", "direita": "Virar à direita", "acelerar": "Acelerar", "frear": "Frear", "nitro": "Nitro", "mao": "Freio de mão", "uso1": "Item ou função 1", "uso2": "Item ou função 2", "uso3": "Item ou função 3", "uso4": "Função 4", "sirene": "Sirene", "holofote": "Holofote", "tras": "Olhar para trás", "mensagem": "Mensagem rápida", "pausa": "Pausa" },
+    "naoSalva": "Este navegador bloqueou o armazenamento: suas escolhas valem só até fechar a página."
+  },
+  "editor": { "titulo": "Arraste os botões. Use os controles para mudar o tamanho.", "maior": "Maior", "menor": "Menor", "padrao": "Voltar ao padrão", "salvar": "Salvar" },
+  "girar": { "titulo": "Vire o celular", "texto": "A estrada precisa da tela deitada." },
+  "rede": { "caiu": "Conexão perdida", "voltando": "Tentando voltar para a corrida. Um robô dirige seu carro.", "tempo": "Tempo para voltar", "voltou": "Você voltou!", "fechou": "A conexão com a sala terminou.", "lenta": "Conexão lenta: os outros carros podem dar pequenos pulos." },
+  "desafios": {
+    "quase": "Passe raspando em {n} veículos", "fichas": "Pegue {n} fichas em corridas", "itens": "Use {n} itens", "divisa": "Cruze a divisa {n} vez", "km": "Percorra {n} km fugindo", "vacuo": "Aproveite o vácuo {n} vezes", "saltos": "Dê {n} saltos",
+    "acertos": "Polícia: acerte {n} funções", "captura": "Polícia: capture {n} fugitivo", "colado": "Polícia: fique {n} s perto do alvo", "usarFunc": "Polícia: use {n} funções", "premio": "+{n} fichas"
+  },
+  "ajuda": { "ficha": "Desafio completo", "liberou": "Liberado" }
 }

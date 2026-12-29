@@ -45,6 +45,8 @@ export interface Quadro {
   tempo: number;
   olharTras: boolean;
   mira: readonly Mira[];
+  desvioS: number; // correção da rede ainda não absorvida
+  desvioX: number;
   guiaX: number; // melhor caminho (item Reflexo no online) ou -99
 }
 
@@ -62,6 +64,8 @@ export class Cena {
   escala = 1;
   quadros = 0;
   mostrarRetro = true;
+  /** menu com a foto do carro na frente: a estrada corre sem os carros da corrida */
+  semCarros = false;
 
   private luz = new Luz();
   private estrada = new Estrada(400);
@@ -341,6 +345,8 @@ export class Cena {
     const c = this.garagem.por.get(q.eu.id);
     if (!c) return;
     this.quadros++;
+    c.s += q.desvioS;
+    c.x += q.desvioX;
     this.carros.sireneFixa = this.op.sireneFixa;
     this.camera(q, c, dt);
     this.pal.atualizar(m.pista, c.s);
@@ -354,7 +360,7 @@ export class Cena {
     // partículas
     const fPo = this.tec.de("particulas");
     this.po.max = this.tetoParticulas;
-    if (fPo > 0) {
+    if (fPo > 0 && !this.semCarros) {
       for (const x of this.garagem.por.values()) this.rodas(x, m, dt, x === c);
       this.soltas(c, dt);
     }
@@ -376,7 +382,7 @@ export class Cena {
       const d = (t.s - cam.s) * cam.dir;
       if (d > 0.5 && d < 372) this.carros.transito(lote, chao, est, luz, t, q.alfa, tempo, deFrente, so, oc, false);
     }
-    for (const x of this.garagem.por.values()) {
+    if (!this.semCarros) for (const x of this.garagem.por.values()) {
       const d = (x.s - cam.s) * cam.dir;
       if (d > 0.5 && d < 380) this.carros.carro(lote, chao, est, luz, x, tempo, x === c, deFrente, so, oc);
     }

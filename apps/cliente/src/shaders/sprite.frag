@@ -75,6 +75,14 @@ void main() {
     float lum = max(cor.r, max(cor.g, cor.b));
     float claro = min(cor.r, min(cor.g, cor.b));
     vec3 nova = vTinta.rgb * (0.10 + 1.02 * lum) + smoothstep(0.26, 1.0, claro) * 0.55;
+    if (vCor.r < 0.9) {
+      // faixa do capô: é a parte cinza dentro da pintura. vCor.r diz qual desenho a pessoa escolheu
+      int fx = int(vCor.r * 10.0 + 0.5);
+      float cinza = (1.0 - smoothstep(0.16, 0.34, (lum - claro) / max(lum, 0.02))) * (1.0 - smoothstep(0.62, 0.80, claro));
+      vec3 cf = fx == 1 ? vec3(1.55, 1.52, 1.45) : fx == 2 ? vec3(1.75, 1.25, 0.16) : fx == 3 ? vec3(1.35, 0.14, 0.10) : fx == 4 ? vec3(0.16, 0.85, 0.50) : vTinta.rgb * 1.7;
+      if (fx == 0) nova = mix(nova, cor, cinza);
+      else nova = mix(nova, cf * (0.16 + 1.15 * lum), cinza);
+    }
     cor = mix(cor, nova, mask * vTinta.a);
     // relevo: x = lado, y = para cima
     vec2 n = (ax.rg - 0.5) * 2.0;

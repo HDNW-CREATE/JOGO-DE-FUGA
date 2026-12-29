@@ -92,6 +92,7 @@ export const B = {
     lateral: 4, // diferença lateral máxima
     ganho: [0, 20, 30, 36], // % por segundo com 1, 2 e 3+ viaturas
     queda: 12, // % por segundo sem ninguém perto
+    largada: [5, 16], // no começo o cerco quase não enche: cresce do 5º ao 16º segundo
     lentoVelocidade: 5, // 18 km/h
     lentoTempo: 3, // segundos abaixo dessa velocidade para ser capturado
     lentoDistancia: 15, // viatura precisa estar a menos disso
@@ -198,11 +199,12 @@ export const B = {
    * visao: segundos à frente que enxerga. nitro: chance de usar nitro na hora certa. ousadia: o quanto arrisca no trânsito.
    * ritmo: parte da velocidade máxima que o robô mantém.
    * ataque e recuo: a viatura robô ataca por alguns segundos e depois toma distância.
+   * folga: segundos perto do fugitivo antes do primeiro ataque.
    */
   robos: {
-    facil: { reacao: 0.45, erro: 0.42, poder: 0.35, visao: 2.8, nitro: 0.55, ousadia: 0.8, ritmo: 0.92, ataque: [2, 3.2], recuo: [5, 8] },
-    normal: { reacao: 0.28, erro: 0.38, poder: 0.65, visao: 2.4, nitro: 0.8, ousadia: 0.85, ritmo: 1, ataque: [5, 7.2], recuo: [2.2, 3.4] },
-    dificil: { reacao: 0.18, erro: 0.2, poder: 1, visao: 2.7, nitro: 1, ousadia: 1, ritmo: 1, ataque: [4.8, 7], recuo: [2, 3.2] },
+    facil: { reacao: 0.45, erro: 0.42, poder: 0.35, visao: 2.8, nitro: 0.55, ousadia: 0.8, ritmo: 0.92, ataque: [2, 3.2], recuo: [5, 8], folga: 13 },
+    normal: { reacao: 0.28, erro: 0.38, poder: 0.65, visao: 2.4, nitro: 0.8, ousadia: 0.85, ritmo: 1, ataque: [5, 7.2], recuo: [2.2, 3.4], folga: 9 },
+    dificil: { reacao: 0.18, erro: 0.2, poder: 1, visao: 2.7, nitro: 1, ousadia: 1, ritmo: 1, ataque: [6.5, 9.5], recuo: [1.2, 2], folga: 5 },
   },
 
   /** Ajuste para partidas com menos viaturas: elas trabalham mais rápido. */

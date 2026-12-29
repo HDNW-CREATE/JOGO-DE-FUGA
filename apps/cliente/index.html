@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR" class="pc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Jogo de fuga e perseguição na serra, para jogar sozinho ou com amigos, no celular e no computador.">
+<meta name="theme-color" content="#14171a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<title>Fuga na Serra</title>
+<link rel="manifest" href="aplicativo.webmanifest">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="preload" as="image" href="img/carros/cupe-laranja.webp">
+</head>
+<body>
+<canvas id="tela" aria-hidden="true"></canvas>
+<main id="jogo"></main>
+<section id="inicio">
+  <img class="carro" src="img/carros/cupe-laranja.webp" alt="">
+  <div class="carga">
+    <h1>Fuga na Serra</h1>
+    <p class="sub"></p>
+    <p class="chamada"></p>
+    <div class="barra-carga" role="progressbar"><i></i></div>
+    <p class="carga-t" role="status">Carregando</p>
+  </div>
+</section>
+<noscript>Este jogo precisa de JavaScript ligado no navegador.</noscript>
+<script type="module" src="./src/principal.ts"></script>
+</body>
+</html>
