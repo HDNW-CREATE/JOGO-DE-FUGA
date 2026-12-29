@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.zip
+*.log
+dados/
+test-results/
+playwright-report/
+.vite/

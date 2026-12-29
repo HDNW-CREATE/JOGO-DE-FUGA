@@ -1,0 +1,35 @@
+{
+  "name": "fuga-na-serra",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "workspaces": [
+    "pacotes/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "montar": "npm run montar:cliente && npm run montar:servidor",
+    "montar:cliente": "vite build apps/cliente",
+    "montar:servidor": "node ferramentas/montar-servidor.mjs",
+    "iniciar": "node ferramentas/iniciar.mjs",
+    "desenvolver": "node ferramentas/desenvolver.mjs",
+    "tipos": "tsc -p tsconfig.json --noEmit",
+    "testar": "vitest run",
+    "testar:equilibrio": "tsx testes/equilibrio.ts",
+    "testar:navegador": "playwright test --trace off",
+    "zip": "node ferramentas/criar-zip.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "22.20.8",
+    "@types/qrcode": "1.5.6",
+    "esbuild": "0.28.2",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}
