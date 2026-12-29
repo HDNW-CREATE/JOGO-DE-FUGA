@@ -1,0 +1,39 @@
+# Testa tudo a cada mudança na versão principal. Se passar, publica a imagem do servidor no próprio GitHub (ghcr.io).
+name: Testar e publicar
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run tipos
+      - run: npm run montar
+      - run: npm run testar
+      - run: npm run testar:equilibrio
+      - run: npx playwright install --with-deps chromium
+      - run: npm run testar:navegador
+      - run: npm run zip
+      - uses: actions/upload-artifact@v4
+        with: { name: fuga-na-serra, path: fuga-na-serra.zip }
+  publicar:
+    needs: testar
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions: { contents: read, packages: write }
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - run: |
+          IMAGEM="ghcr.io/$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]'):atual"
+          docker build -t "$IMAGEM" .
+          docker push "$IMAGEM"

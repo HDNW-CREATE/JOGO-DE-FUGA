@@ -1,0 +1,11 @@
+# Sobe o jogo com:  docker compose up -d --build
+services:
+  jogo:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - ranking:/jogo/dados # o ranking continua salvo quando o servidor reinicia
+    restart: unless-stopped
+volumes:
+  ranking:

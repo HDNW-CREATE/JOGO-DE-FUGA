@@ -2,7 +2,9 @@ node_modules/
 dist/
 *.zip
 *.log
-dados/
+/dados/
 test-results/
 playwright-report/
 .vite/
+__pycache__/
+*.pyc

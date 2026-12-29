@@ -11,7 +11,7 @@
     "apps/*"
   ],
   "scripts": {
-    "montar": "npm run montar:cliente && npm run montar:servidor",
+    "montar": "npm run montar:cliente && npm run montar:servidor && node ferramentas/impressao.mjs",
     "montar:cliente": "vite build apps/cliente",
     "montar:servidor": "node ferramentas/montar-servidor.mjs",
     "iniciar": "node ferramentas/iniciar.mjs",
