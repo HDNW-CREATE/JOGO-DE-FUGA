@@ -61,7 +61,7 @@
     "perigos": { "pedraCaindo": "Pedra caindo", "fio": "Choque: sem nitro por 2 s", "destruido": "Viatura destruída: volta em 4 s", "voltou": "De volta à perseguição", "oficina": "Oficina: carro reparado", "quase": "Passou raspando!", "vacuo": "Vácuo: nitro enchendo", "itemApagado": "O drone apagou um item", "escudo": "A blindagem segurou", "pregos": "Pneus furados", "reparou": "Carro reparado", "cheio": "Mochila cheia" },
     "acertou": "Acertou", "escapou": "Ele escapou", "escapei": "Você escapou",
     "negado": ["", "Falta energia", "Ainda recarregando", "Longe demais", "Sem lugar seguro para colocar"], "semItem": "Espaço vazio",
-    "falas": ["Fecha a esquerda!", "Fecha a direita!", "Vou usar pregos!", "Colem nele!", "Boa, equipe!"], "falasTitulo": "Mensagem para a equipe",
+    "falas": ["Fechando pela esquerda", "Pregos à frente", "Preciso de ajuda", "Vou bloquear", "Bom trabalho"], "falasTitulo": "Mensagem para a equipe",
     "radio": ["Central, em perseguição.", "Alvo na mira.", "Apoio a caminho.", "Alvo perdido de vista.", "Mantenham distância segura."]
   },
   "treino": {
