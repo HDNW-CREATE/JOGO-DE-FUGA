@@ -10,3 +10,4 @@ export * from "./robos.ts";
 export * from "./fisica.ts";
 export * from "./mundo.ts";
 export * from "./instantaneo.ts";
+export * from "./protocolo.ts";

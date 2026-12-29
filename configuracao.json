@@ -1,0 +1,16 @@
+{
+  "nome": "Fuga na Serra",
+  "subtitulo": "Perseguição na rodovia",
+  "camera": {
+    "CAMERA_DISTANCIA": { "pc": 6.25, "celular": 5.6 },
+    "CAMERA_ALTURA": { "pc": 3.2, "celular": 2.9 },
+    "OPCOES": { "perto": 0.86, "normal": 1.0, "longe": 1.2 }
+  },
+  "coresDoCarro": {
+    "laranja": "#f26a10",
+    "verde-ipê": "#3f8f3a",
+    "azul-petróleo": "#0f6b7a",
+    "branco": "#e9e7e1",
+    "grafite": "#4a4d52"
+  }
+}
