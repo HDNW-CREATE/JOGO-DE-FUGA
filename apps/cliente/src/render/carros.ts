@@ -104,6 +104,12 @@ export class Carros {
     lote.figura(f, X, Y + dy, z, esc, esp, giro, base, ordem);
   }
   private sujo = 0;
+  /** meu carro nesta foto: serve para pôr atrás dele quem está ao lado e vai até mais longe */
+  meuZ = -1;
+  meuX = 0;
+  private aoLado(lote: Lote, z: number, x: number, comp: number, larg: number): void {
+    if (this.meuZ > 0 && z < this.meuZ + 0.2 && z + comp > this.meuZ && Math.abs(x - this.meuX) > larg / 2 + 0.7) lote.ordemMin = this.meuZ + 0.2;
+  }
 
   /** Carro de jogador. `tras` = vista de trás (câmera) ou de frente (retrovisor). */
   carro(lote: Lote, chao: Lote, est: Estrada, luz: Luz, c: CarroVisto, tempo: number, euMesmo: boolean, retrovisor: boolean, sombra: number, oclusao: number): void {
@@ -126,6 +132,7 @@ export class Carros {
     if (v.inv > 0 && v.resist > 0 && Math.floor(tempo * 8) % 2 === 0) alfa *= 0.72;
     const Y = Yc + c.y;
     luz.em(c.s, c.x, X, Yc, z, 0.9);
+    if (!euMesmo && !retrovisor) this.aoLado(lote, z, c.x, 4.6, 2);
     lote.g = 1;
     lote.corte = corte;
     this.sujo = c.sujo;
@@ -280,6 +287,7 @@ export class Carros {
     this.marcas.contato(chao, est, luz, s, x, D.l * 1.32, D.c * 1.2, 0.95 * oclusao);
     if (sombra > 0.02) this.sombraSol(chao, est, luz, s, x, D.l, D.grande ? 2.8 : 1.3, sombra);
     luz.em(s, x, X, Y, z, 1);
+    if (!retrovisor) this.aoLado(lote, z, x, D.c, D.l);
     lote.g = 1;
     lote.corte = corte;
     lote.luz = luz.cor(0.92);

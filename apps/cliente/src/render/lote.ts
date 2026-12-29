@@ -72,6 +72,9 @@ export class Lote {
     this.op.geometry = this.geo;
   }
 
+  /** empurra para trás o que for desenhado (veículo comprido ao lado do meu carro) */
+  ordemMin = -999;
+
   limpar(): void {
     this.n = 0;
   }
@@ -95,6 +98,7 @@ export class Lote {
     f[p] = x2; f[p + 1] = y2; f[p + 2] = z2; f[p + 3] = base; u[p + 4] = empUv(u2, v2); u[p + 5] = cor; u[p + 6] = luz; u[p + 7] = mat; u[p + 8] = lado; u[p + 9] = tinta; f[p + 10] = corte;
     p += PALAVRAS;
     f[p] = x3; f[p + 1] = y3; f[p + 2] = z3; f[p + 3] = base; u[p + 4] = empUv(u3, v3); u[p + 5] = cor; u[p + 6] = luz; u[p + 7] = mat; u[p + 8] = lado; u[p + 9] = tinta; f[p + 10] = corte;
+    if (ordem < this.ordemMin) ordem = this.ordemMin;
     if (this.ordena) this.chave[i] = (Math.max(0, Math.min(1048575, Math.round((420 - ordem) * 2400))) << 12 | i) >>> 0;
     this.grupo[i] = this.g;
   }

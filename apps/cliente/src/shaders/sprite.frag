@@ -74,7 +74,7 @@ void main() {
     // troca a cor da pintura mantendo sombra e brilho do desenho
     float lum = max(cor.r, max(cor.g, cor.b));
     float claro = min(cor.r, min(cor.g, cor.b));
-    vec3 nova = vTinta.rgb * (0.10 + 1.02 * lum) + smoothstep(0.26, 1.0, claro) * 0.55;
+    vec3 nova = vTinta.rgb * (0.10 + 1.02 * lum) + smoothstep(0.26, 1.0, claro) * 0.55 * (1.0 - min(vTinta.r, min(vTinta.g, vTinta.b))); // tinta clara não estoura
     if (vCor.r < 0.9) {
       // faixa do capô: é a parte cinza dentro da pintura. vCor.r diz qual desenho a pessoa escolheu
       int fx = int(vCor.r * 10.0 + 0.5);
@@ -91,6 +91,8 @@ void main() {
     float lx = dot(vec3(n.x, n.y, uReflexoCfg.y > 0.5 ? 0.35 : -0.35), normalize(uSolDir));
     luz *= 1.0 + f * 0.28 * n.y;
     luz += uSolCor * sol * f * (max(0.0, lx) * 0.75 - 0.10);
+    // a pintura guarda a própria cor mesmo no pôr do sol
+    luz = mix(vec3(dot(luz, vec3(0.34, 0.40, 0.26))), luz, 0.45);
     // sirenes: vermelho de um lado, azul do outro
     luz += vec3(1.0, 0.06, 0.04) * vLado.x * mix(0.6, max(0.0, -n.x * 0.9 + 0.42), f);
     luz += vec3(0.07, 0.22, 1.0) * vLado.y * mix(0.6, max(0.0, n.x * 0.9 + 0.42), f);

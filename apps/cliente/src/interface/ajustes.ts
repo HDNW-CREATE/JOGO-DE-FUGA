@@ -66,7 +66,7 @@ export function telaAjustes(o: OpAjustes): Tela {
       f.push(linha(C.layout, opcoes(C.layout, [{ v: "auto", t: C.auto }, { v: "pc", t: C.pc, icone: "pc" }, { v: "celular", t: C.celular, icone: "celular" }] as const as { v: Preferencias["layout"]; t: string; icone?: string }[], p.layout, por("layout"))));
       if (o.celular) {
         const txt: Record<Preferencias["direcao"], string> = { volante: C.volanteTexto, lados: C.ladosTexto, inclinacao: C.inclinacaoTexto };
-        const l = linha(C.direcao, opcoes(C.direcao, [{ v: "volante", t: C.volante, icone: "volante" }, { v: "lados", t: C.lados, icone: "toque" }, { v: "inclinacao", t: C.inclinacao, icone: "girar" }] as { v: Preferencias["direcao"]; t: string; icone?: string }[], p.direcao, (v) => {
+        const l = linha(C.direcao, opcoes(C.direcao, [{ v: "volante", t: C.volante, icone: "volante" }, { v: "lados", t: C.lados, icone: "lados" }, { v: "inclinacao", t: C.inclinacao, icone: "girar" }] as { v: Preferencias["direcao"]; t: string; icone?: string }[], p.direcao, (v) => {
           aviso.textContent = "";
           if (v === "inclinacao") {
             // o iPhone só dá permissão logo depois de um toque

@@ -1,7 +1,7 @@
 import { B, limitar, suave, type Pista } from "@fuga/regras";
 
 /** Colunas do terreno, em metros a partir do centro. As duas primeiras fazem a beira da ponte. */
-export const COLUNAS = [9.35, 9.62, 12.5, 18, 28, 48, 90] as const;
+export const COLUNAS = [9.35, 9.62, 12.5, 18, 28, 48, 90, 165] as const;
 const NC = COLUNAS.length;
 const T = B.pista.trecho;
 
@@ -91,16 +91,17 @@ export class Relevo {
       const g = (c: number, e: number) => onda((s + c * 37) / e + l * 91.7, sem + c * 13 + l * 7);
       const alto = this.lado[i]! * -sinal; // >0 barranco, <0 vale
       const sobe = Math.max(0, alto), desce = Math.max(0, -alto);
-      const cer = [-0.06, -0.08, -0.35, -0.1 + g(3, 60) * 0.7, g(4, 90) * 1.6 - 0.2, g(5, 130) * 3.2 - 0.6, g(6, 170) * 6 - 1];
+      const cer = [-0.06, -0.08, -0.35, -0.1 + g(3, 60) * 0.7, g(4, 90) * 1.6 - 0.2, g(5, 130) * 3.2 - 0.6, g(6, 170) * 6 - 1, -5];
       const ser = [
         -0.04, -0.05, 0.25 * sobe - 0.35 * desce,
         sobe * (3.4 + 3.6 * g(3, 34)) - desce * (3.2 + g(3, 60) * 1.5) + 0.2,
         sobe * (8.5 + 6 * g(4, 44)) - desce * (9 + 3 * g(4, 80)) + 0.4,
         sobe * (15 + 11 * g(5, 70)) - desce * (20 + 6 * g(5, 100)) + 0.8,
         sobe * (26 + 20 * g(6, 110)) - desce * (44 + 8 * g(6, 140)) + 2,
+        sobe * 12 - desce * 70 - 4, // encosta de trás: o morro termina em descida, não em parede
       ];
-      const mat = [-0.05, -0.08, 0.1 + sobe * 0.5, 0.5 + g(3, 36) * 1.6 + sobe * 1.8 - desce, 1.6 + g(4, 50) * 3 + sobe * 3.6 - desce * 2.4, 3.5 + g(5, 80) * 6 + sobe * 4 - desce * 4, 8 + g(6, 120) * 12 - desce * 4];
-      const cid = [0.12, 0.13, 0.13, 0.13, 0.13, 0.13, 0.13];
+      const mat = [-0.05, -0.08, 0.1 + sobe * 0.5, 0.5 + g(3, 36) * 1.6 + sobe * 1.8 - desce, 1.6 + g(4, 50) * 3 + sobe * 3.6 - desce * 2.4, 3.5 + g(5, 80) * 6 + sobe * 4 - desce * 4, 8 + g(6, 120) * 12 - desce * 4, -3 - desce * 8];
+      const cid = [0.12, 0.13, 0.13, 0.13, 0.13, 0.13, 0.13, 0.13];
       const at = Math.max(0, this.atalho[i]! * sinal), ofi = Math.max(0, this.oficina[i]! * sinal);
       const naPonte = this.ponte[i]!, noTunel = this.tunel[i]!;
       let boca = 0;
@@ -109,11 +110,11 @@ export class Relevo {
         let h = cer[c]! * w[0]! + ser[c]! * w[1]! + mat[c]! * w[2]! + cid[c]! * w[3]!;
         if (at > 0) h = h * (1 - at) + (c <= 3 ? [0, 0, 0, 0.35][c]! : h) * at;
         if (ofi > 0) h = h * (1 - ofi) + (c <= 3 ? [0, 0, 0, 0.1][c]! : h) * ofi;
-        if (noTunel) h = [0, 0, 9, 13, 18, 24, 32][c]!;
+        if (noTunel) h = [0, 0, 9, 13, 18, 24, 32, -8][c]!;
         else if (boca > 0 && c >= 2) {
           // o morro do túnel cresce aos poucos: longe da pista começa antes
-          const sub = suave(0, 1, limitar((boca - [0, 0, 0.82, 0.55, 0.30, 0.1, 0][c]!) / (1 - [0, 0, 0.82, 0.55, 0.30, 0.1, 0][c]!), 0, 1));
-          h += ([0, 0, 9, 13, 18, 24, 32][c]! - h) * sub;
+          const sub = suave(0, 1, limitar((boca - [0, 0, 0.82, 0.55, 0.30, 0.1, 0, 0][c]!) / (1 - [0, 0, 0.82, 0.55, 0.30, 0.1, 0, 0][c]!), 0, 1));
+          h += ([0, 0, 9, 13, 18, 24, 32, -8][c]! - h) * sub;
         }
         if (naPonte) h = c === 0 ? 0 : -13;
         this.h[(i * 2 + l) * NC + c] = h;

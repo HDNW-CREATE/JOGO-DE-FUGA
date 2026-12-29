@@ -330,7 +330,7 @@ export class Objetos {
     lote.g = 1; lote.corte = -9; lote.tinta = 0; lote.lado = 0; lote.cor = 0xffffffff;
     lote.luz = rgba(0.6, 0.6, 0.6, 0);
     lote.mat = rgba(c.t / 255, 0, 0, 0.4);
-    const n = 6, larg = 0.07, bamb = v.tGancho > 0 ? 0.03 : 0.25;
+    const n = 6, larg = 0.035, bamb = v.tGancho > 0 ? 0.03 : 0.25;
     let xa = X0, ya = Y0, za = z0;
     for (let i = 1; i <= n; i++) {
       const t = i / n;

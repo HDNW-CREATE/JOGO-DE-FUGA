@@ -19,7 +19,11 @@ vec3 filme(vec3 x) {
   // mantém os tons médios e só segura os claros, como um filme
   x = max(vec3(0.0), x);
   vec3 alto = 0.62 + 0.38 * (1.0 - exp(-(x - 0.62) / 0.38));
-  return mix(x, alto, step(0.62, x));
+  vec3 canal = mix(x, alto, step(0.62, x));
+  // segurar os três canais juntos mantém o tom: o laranja não vira amarelo
+  float m = max(x.r, max(x.g, x.b));
+  float s = m > 0.62 ? (0.62 + 0.38 * (1.0 - exp(-(m - 0.62) / 0.38))) / m : 1.0;
+  return mix(canal, x * s, 0.6);
 }
 void main() {
   vec2 uv = vUv;

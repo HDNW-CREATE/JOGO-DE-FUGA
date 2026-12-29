@@ -39,6 +39,8 @@ void main() {
   float n60 = mix(0.5, r60.r, g), n12 = mix(0.5, r12.g, g), n3 = mix(0.5, r3.b, g);
 
   float ponte = vZona.z, tunel = vZona.w, cidade = vExtra.z;
+  // o morro por cima do túnel recebe sol; só a parte de dentro fica escura
+  float interior = tunel * (1.0 - smoothstep(9.4, 10.2, ax));
   float lado = sign(x);
   float atalho = clamp(vZona.x * lado, 0.0, 1.0);
   float oficina = clamp(vZona.y * lado, 0.0, 1.0);
@@ -120,7 +122,7 @@ void main() {
   vec2 nA = (tA.xy - 0.5) * 2.0, nC = (tC.xy - 0.5) * 2.0;
   vec2 rel = mix(nA * 0.55, nC * 1.25, max(terra, grama)) * perto * uTec1.y;
   // ---------------------------------------------------------- água na pista
-  float molhado = vExtra.x * (1.0 - tunel);
+  float molhado = vExtra.x * (1.0 - interior);
   float baixo = smoothstep(0.50, 0.72, n60 * 0.50 + n12 * 0.42 + trilha * 0.12) * (1.0 - terra);
   float lamina = molhado * (0.42 + 0.58 * baixo);
   float rug = mix(0.85, 0.20, molhado * 0.94);
@@ -143,7 +145,7 @@ void main() {
   vec3 V = normalize(vec3(-vPos.x, -vPos.y, -z));
   vec3 L = normalize(uSolDir);
   // ---------------------------------------------------------- luz
-  float dentroTunel = tunel;
+  float dentroTunel = interior;
   vec3 luz = uAmb * (1.0 + (N.y - 1.0) * 0.8 + rel.x * 0.4);
   float dif = max(0.0, dot(N, L));
   // luz rasante: o relevo muda bastante o brilho, sem apagar a pista
@@ -191,9 +193,9 @@ void main() {
     luz += vec3(1.0, 0.72, 0.40) * uCidade.x * cidade * (exp(-dA) + exp(-dB) * 0.6);
   }
   // lâmpadas do túnel
-  if (tunel > 0.01) {
+  if (interior > 0.01) {
     float st = mod(s, 10.0) - 5.0;
-    luz += vec3(1.0, 0.70, 0.36) * tunel * (0.34 + 0.62 * exp(-st * st / 9.0)) * (1.0 - 0.35 * ax / 9.0);
+    luz += vec3(1.0, 0.70, 0.36) * interior * (0.34 + 0.62 * exp(-st * st / 9.0)) * (1.0 - 0.35 * ax / 9.0);
   }
   cor = cor * luz + espec * (1.0 - 0.75 * grama);
 

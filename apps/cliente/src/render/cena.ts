@@ -195,7 +195,7 @@ export class Cena {
     if (w === this.w && h === this.h) return;
     this.w = w;
     this.h = h;
-    for (const t of [this.rCena, this.rReflexo, this.rBorrado, this.rB1, this.rB2, this.rRetro]) t?.destroy();
+    const velhos = [this.rCena, this.rReflexo, this.rBorrado, this.rB1, this.rB2, this.rRetro];
     const f = this.r.context.extensions.colorBufferFloat ? "rgba16float" : "rgba8unorm";
     this.rCena = alvo(w, h, f, true);
     this.rBorrado = alvo(w, h, f);
@@ -210,6 +210,9 @@ export class Cena {
     this.sDesf.resources["uCena"] = this.rCena.source;
     this.sFinal.resources["uBrilho"] = this.rB1.source;
     this.sFinal.resources["uRetro"] = this.rRetro.source;
+    this.sClaros.resources["uCena"] = this.rCena.source;
+    this.sFinal.resources["uCena"] = this.rCena.source;
+    for (const t of velhos) t?.destroy(); // só depois de ninguém mais usar
   }
 
   /** Prepara uma pista nova. */
@@ -378,13 +381,17 @@ export class Cena {
     this.objetos.desenhar(lote, chao, est, luz, this.rel, m, q.eu, tempo, s0, s1, oc, so);
     this.objetos.funcoes(lote, chao, est, luz, m, q.eu, tempo, q.mira, this.tec.de("volumetrica"), cf?.x ?? 0, cf?.s ?? 0);
     const deFrente = cam.dir < 0;
+    this.carros.meuZ = !deFrente && est.por(c.s - TRAS, c.x) ? est.pZ : -1;
+    this.carros.meuX = c.x;
     for (const t of m.carros) {
       const d = (t.s - cam.s) * cam.dir;
       if (d > 0.5 && d < 372) this.carros.transito(lote, chao, est, luz, t, q.alfa, tempo, deFrente, so, oc, false);
+      lote.ordemMin = -999;
     }
     if (!this.semCarros) for (const x of this.garagem.por.values()) {
       const d = (x.s - cam.s) * cam.dir;
       if (d > 0.5 && d < 380) this.carros.carro(lote, chao, est, luz, x, tempo, x === c, deFrente, so, oc);
+      lote.ordemMin = -999;
     }
     if (m.fugitivo && m.fugitivo.tIsca > 0 && !q.eu.fug && cf) this.iscaNaPista(lote, est, cf, tempo);
     this.po.desenhar(lote, est, luz, this.marcas, fPo);

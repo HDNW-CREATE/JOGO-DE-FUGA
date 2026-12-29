@@ -137,7 +137,8 @@
 .celular .fun-info { padding: .7rem .9rem; font-size: .98rem; gap: .4rem; line-height: 1.25; }
 .celular .fun-info h2 { font-size: 1.35rem; }
 .celular .fun-dados b { font-size: 1.4rem; }
-.celular .fun-dados span { display: block; }
+.celular .fun-dados span { display: inline-flex; gap: .35rem; align-items: baseline; }
+.ajustes .nota.erro:empty { display: none; }
 .celular .fun-info .nota { font-size: .88rem; }
 
 /* online */
