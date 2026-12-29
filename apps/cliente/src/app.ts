@@ -444,7 +444,7 @@ export class App implements AppUI {
       if (this.falas.aberta) c.usar = -1;
       olhar = this.entrada.olharTras;
       if (this.entrada.pediuMensagem) this.falas.alternar();
-      if (this.entrada.pediuPausa) this.pausar();
+      if (this.entrada.pediuPausa) { if (this.falas.aberta) this.falas.fechar(); else this.pausar(); }
     } else {
       Object.assign(c, comandoVazio());
       this.entrada.teclado.fimDoQuadro();

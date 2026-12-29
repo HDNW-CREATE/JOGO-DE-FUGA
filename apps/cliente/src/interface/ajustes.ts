@@ -102,7 +102,7 @@ export function telaAjustes(o: OpAjustes): Tela {
           quadro = requestAnimationFrame(passo);
         };
         passo();
-        f.push(chave(C.ajuda, p.ajuda, por("ajuda")), chave(C.canhoto, p.canhoto, por("canhoto")), chave(C.vibrar, p.vibrar, por("vibrar")), linha(C.editar, botao(C.editar, o.editar, { icone: "mover" })));
+        f.push(chave(C.ajuda, p.ajuda, por("ajuda")), chave(C.canhoto, p.canhoto, por("canhoto")), chave(C.vibrar, p.vibrar, por("vibrar")), linha(C.editar, botao(C.abrirEditor, o.editar, { icone: "mover" })));
       } else {
         f.push(chave(C.autoAcel, p.autoAcelerarPC, por("autoAcelerarPC")), h("div", { class: "linha larga" }, h("div", { class: "linha-t" }, h("span", {}, C.teclas)), teclas(), botao(C.restaurar, () => { por("teclas")(structuredClone(TECLAS_PADRAO)); mostrar("controles"); }, { icone: "refazer" })));
         f.push(h("div", { class: "linha larga" }, h("div", { class: "linha-t" }, ic("controle"), h("span", {}, `${C.controle}: ${o.entrada.controle.ligado ? C.controleSim : C.controleNao}`), h("small", {}, C.controleTexto))), chave(C.vibrar, p.vibrar, por("vibrar")));

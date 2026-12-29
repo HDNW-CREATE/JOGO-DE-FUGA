@@ -25,10 +25,12 @@ export class Falas {
   alternar(): void {
     this.aberta = !this.aberta;
     this.el.hidden = !this.aberta;
+    document.documentElement.classList.toggle("falando", this.aberta); // no PC, o mapa dá lugar às frases
   }
   fechar(): void {
     this.aberta = false;
     this.el.hidden = true;
+    document.documentElement.classList.remove("falando");
   }
   teclas(t: Teclado, c: Controle): void {
     for (let i = 0; i < 5; i++) if (t.numero(i + 1)) {
