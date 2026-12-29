@@ -1,0 +1,6 @@
+{
+  "placas": {
+    "avisos": ["", "PEDRAS", "LOMBADA", "FIO CAÍDO", "ATALHO", "OFICINA", "NEBLINA", "VENTO", "TÚNEL"],
+    "paineis": [["SERRA AZUL", "12 km"], ["MIRANTE", "PRÓXIMA SAÍDA"], ["DIVISA", "SIGA EM FRENTE"], ["PONTE", "900 m"]]
+  }
+}
