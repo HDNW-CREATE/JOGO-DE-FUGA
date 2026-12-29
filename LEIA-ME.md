@@ -158,7 +158,7 @@ Instale pelo site <https://nodejs.org> (versão LTS), **reinicie o computador** 
 Confira se os dois estão no mesmo Wi-Fi (redes de *convidados* costumam bloquear). Digite `http://`, não `https://`. No Windows, procure "Permitir um aplicativo pelo Firewall" e marque **Node.js** em *Privada*. Se aparecerem vários endereços, teste cada um.
 
 **3. O jogo está lento.**
-Em *Configurações, Imagem*, escolha qualidade **Baixa**. Feche outras abas, tire o celular do modo de economia de energia. No computador, ligue a *aceleração de hardware* nas configurações do navegador.
+Em *Configurações, Imagem*, em *Qualidade da imagem*, escolha **Leve**. Feche outras abas, tire o celular do modo de economia de energia. No computador, ligue a *aceleração de hardware* nas configurações do navegador.
 
 **4. Não sai som.**
 Os navegadores só liberam o som depois do primeiro toque ou clique. No iPhone, confira a chave lateral de silencioso. Veja também *Configurações, Som*.

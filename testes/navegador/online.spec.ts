@@ -2,6 +2,9 @@ import { expect, test, type Browser, type Page } from "@playwright/test";
 import { abrir } from "../apoio/navegador.ts";
 import { redeRuim } from "../apoio/rede-ruim.ts";
 
+// cada prova fecha as próprias janelas; senão elas continuam rodando e pesando nas seguintes
+test.afterEach(async ({ browser }) => { for (const c of browser.contexts()) await c.close(); });
+
 const ajuda = "http://127.0.0.1:4800";
 /** o carro segue a trilha livre da pista sozinho, passando pelos mesmos comandos que uma pessoa usaria */
 const piloto = (): void => {

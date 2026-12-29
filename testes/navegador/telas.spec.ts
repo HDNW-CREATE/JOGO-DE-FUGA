@@ -1,6 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { abrir, caixas, encostados, largar, sobrepostas } from "../apoio/navegador.ts";
 
+// cada prova fecha as próprias janelas; senão elas continuam rodando e pesando nas seguintes
+test.afterEach(async ({ browser }) => { for (const c of browser.contexts()) await c.close(); });
+
 const TAMANHOS = [
   { w: 1920, h: 1080, celular: false }, { w: 1366, h: 768, celular: false },
   { w: 800, h: 360, celular: true }, { w: 667, h: 375, celular: true },
@@ -84,3 +87,18 @@ test("celular em pé pede para virar o aparelho", async ({ browser }) => {
   await p.setViewportSize({ width: 800, height: 360 });
   await expect(p.locator(".camada.girar")).toBeHidden();
 });
+for (const canhoto of [false, true])
+  test(`recorte da câmera${canhoto ? " (canhoto)" : ""}: nenhum botão fica embaixo dele`, async ({ browser }) => {
+    const { p, cx } = await abrir(browser, { w: 844, h: 390, celular: true, prefs: { canhoto } });
+    // medidas de um celular com recorte, deitado: 47 px de cada lado e 21 px embaixo
+    await (await cx.newCDPSession(p)).send("Emulation.setSafeAreaInsetsOverride" as never, { insets: { top: 0, left: 47, right: 47, bottom: 21 } } as never);
+    for (const modo of ["fuga", "patrulha"]) {
+      await p.evaluate((m) => (window as any).fuga.jogarSolo(m, "facil"), modo);
+      await largar(p);
+      const l = await caixas(p, ".bt-toque, .trilho-volante, .estado, .p-celular .mapa");
+      for (const c of l) expect(c.x >= 47 && c.x + c.w <= 844 - 47 && c.y + c.h <= 390 - 21, `${modo}: ${c.nome}`).toBe(true);
+      expect(encostados(l.filter((c) => c.redondo), 10)).toEqual([]);
+    }
+    await p.evaluate(() => (window as any).fuga.irMenu());
+    for (const c of await caixas(p, ".tela button")) expect(c.x >= 47 && c.x + c.w <= 844 - 47, `menu: ${c.nome}`).toBe(true);
+  });

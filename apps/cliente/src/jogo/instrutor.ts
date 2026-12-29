@@ -1,4 +1,3 @@
-import type { Evento } from "@fuga/regras";
 import { prefs } from "../guardar.ts";
 import { nomeTecla, type Acao } from "../entrada/teclado.ts";
 import { h, ic } from "../interface/dom.ts";
@@ -24,7 +23,6 @@ export class Instrutor {
     this.ligado = false;
     this.el.hidden = true;
   }
-  evento(_e: Evento, _p: Partida): void { /* as lições seguem a pista; não dependem de acertar */ }
   atualizar(p: Partida): void {
     if (!this.ligado) return;
     if (p.fim) {

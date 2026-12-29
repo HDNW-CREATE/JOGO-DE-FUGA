@@ -1,5 +1,8 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { abrir, largar } from "../apoio/navegador.ts";
+
+// cada prova fecha as próprias janelas; senão elas continuam rodando e pesando nas seguintes
+test.afterEach(async ({ browser }) => { for (const c of browser.contexts()) await c.close(); });
 
 test("três corridas seguidas, vencendo e perdendo dos dois lados, sem erro no console", async ({ browser }) => {
   const { p, erros } = await abrir(browser, { w: 1366, h: 768 });
@@ -82,14 +85,87 @@ for (const canhoto of [false, true])
     expect(await p.evaluate(() => (window as any).fuga.partida.eu.volante)).toBe(0);
     expect(erros).toEqual([]);
   });
-test("treino abre, ensina e termina", async ({ browser }) => {
-  const { p, erros } = await abrir(browser, { w: 800, h: 360, celular: true });
-  await p.getByRole("button", { name: "Treino" }).tap();
+for (const celular of [false, true])
+  test(`treino no ${celular ? "celular" : "computador"}: as oito lições aparecem e a pista termina`, async ({ browser }) => {
+    const { p, erros } = await abrir(browser, celular ? { w: 800, h: 360, celular } : { w: 1366, h: 768 });
+    const b = p.getByRole("button", { name: "Treino" });
+    await (celular ? b.tap() : b.click());
+    await largar(p);
+    const vistas = new Set<string>();
+    for (let s = 60; s < 3100; s += 80) {
+      await p.evaluate((q) => { const e = (window as any).fuga.partida.eu; e.s = e.as = q; e.resist = 100; }, s);
+      await p.waitForTimeout(60);
+      const t = (await p.locator(".instrutor p").innerText()).trim();
+      expect(t).not.toMatch(/[{}]|undefined/);
+      vistas.add(t);
+    }
+    expect(vistas.size).toBe(8);
+    await p.evaluate(() => { const m = (window as any).fuga.partida.mundo; m.fugitivo.s = m.pista.comprimento - 40; });
+    await expect(p.locator('html[data-tela="resultado"]')).toHaveCount(1, { timeout: 15000 });
+    expect(erros).toEqual([]);
+  });
+test("controle de videogame: escolhe no menu, acelera, vira e usa nitro", async ({ browser }) => {
+  const { p, erros } = await abrir(browser, { w: 1366, h: 768 });
+  await p.evaluate(() => {
+    const pad = { id: "teste", index: 0, connected: true, mapping: "standard", timestamp: 0, axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, touched: false, value: 0 })) };
+    (window as any).pad = pad;
+    navigator.getGamepads = () => [pad as unknown as Gamepad, null, null, null];
+  });
+  const botao = (i: number, v: number) => p.evaluate(([n, x]) => { (window as any).pad.buttons[n!] = { pressed: x! > 0, touched: x! > 0, value: x }; }, [i, v]);
+  await botao(0, 1);
+  await expect(p.locator('html[data-tela="lado"]')).toHaveCount(1);
+  await botao(0, 0);
+  await p.evaluate(() => (window as any).fuga.jogarSolo("fuga", "facil"));
   await largar(p);
-  await expect(p.locator(".instrutor")).toBeVisible();
-  await p.evaluate(() => { const m = (window as any).fuga.partida.mundo; m.fugitivo.s = m.pista.comprimento - 40; });
-  await expect(p.locator('html[data-tela="resultado"]')).toHaveCount(1, { timeout: 15000 });
+  await p.evaluate(() => { const e = (window as any).fuga.partida.eu; e.nitro = 100; e.x = e.ax = 0; });
+  await botao(7, 1);
+  await botao(0, 1);
+  await p.evaluate(() => { (window as any).pad.axes[0] = 0.9; });
+  await p.waitForTimeout(600);
+  const r = await p.evaluate(() => { const e = (window as any).fuga.partida.eu; return { x: e.x, n: e.nitroLigado, a: e.acelerando }; });
+  expect(r.x).toBeGreaterThan(0.4);
+  expect(r.n).toBe(1);
+  expect(r.a).toBe(1);
   expect(erros).toEqual([]);
+});
+test("o som sai de verdade: motor o tempo todo, sirene mais alta de perto, volume zero cala tudo", async ({ browser }) => {
+  const preparar = async (prefs: Record<string, unknown>): Promise<Page> => {
+    const { p } = await abrir(browser, { w: 1366, h: 768, prefs });
+    await p.evaluate(() => (window as any).fuga.jogarSolo("fuga", "facil"));
+    await largar(p);
+    return p;
+  };
+  /** média do som em um canal da mesa, medida no próprio navegador */
+  const ouvir = (p: Page, canal: "geral" | "efeitos" | "sirene") => p.evaluate(async (c) => {
+    const m = (window as any).fuga.som.m, a = m.ctx.createAnalyser() as AnalyserNode;
+    a.fftSize = 2048;
+    m[c].connect(a);
+    await new Promise((r) => setTimeout(r, 300));
+    const d = new Float32Array(a.fftSize);
+    let soma = 0, n = 0;
+    for (let i = 0; i < 30; i++) {
+      await new Promise((r) => setTimeout(r, 40));
+      a.getFloatTimeDomainData(d);
+      for (const v of d) { soma += v * v; n++; }
+    }
+    m[c].disconnect(a);
+    return { ligado: m.ctx.state === "running", media: Math.sqrt(soma / n) };
+  }, canal);
+  const distancia = (p: Page, d: number) => p.evaluate((m) => {
+    const w = window as any, q = w.fuga.partida, l = q.mundo.veiculos.filter((o: any) => !o.fug);
+    clearInterval(w.segura);
+    w.segura = setInterval(() => { l.forEach((v: any, i: number) => { v.s = v.as = q.eu.s - m - i * 400; v.sirene = 1; }); q.eu.resist = 100; }, 8);
+  }, d);
+  const p = await preparar({});
+  await distancia(p, 250);
+  const motor = await ouvir(p, "efeitos"), longe = await ouvir(p, "sirene");
+  await distancia(p, 10);
+  const perto = await ouvir(p, "sirene");
+  expect(motor.ligado).toBe(true);
+  expect(motor.media).toBeGreaterThan(0.005);
+  expect(perto.media).toBeGreaterThan(longe.media * 1.5);
+  const mudo = await preparar({ volGeral: 0 });
+  expect((await ouvir(mudo, "geral")).media).toBeLessThan(0.0005);
 });
 test("sem armazenamento no navegador o jogo ainda abre e corre", async ({ browser }) => {
   const cx = await browser.newContext({ viewport: { width: 1000, height: 600 } });

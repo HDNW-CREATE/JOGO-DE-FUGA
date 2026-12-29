@@ -203,7 +203,7 @@ export const B = {
    */
   robos: {
     facil: { reacao: 0.45, erro: 0.42, poder: 0.35, visao: 2.8, nitro: 0.55, ousadia: 0.8, ritmo: 0.92, ataque: [2, 3.2], recuo: [5, 8], folga: 13 },
-    normal: { reacao: 0.28, erro: 0.38, poder: 0.65, visao: 2.4, nitro: 0.8, ousadia: 0.85, ritmo: 1, ataque: [6, 8.5], recuo: [1.9, 2.9], folga: 9 },
+    normal: { reacao: 0.28, erro: 0.38, poder: 0.65, visao: 2.4, nitro: 0.8, ousadia: 0.85, ritmo: 1, ataque: [6, 8.5], recuo: [1.5, 2.3], folga: 6 },
     dificil: { reacao: 0.18, erro: 0.2, poder: 1, visao: 2.7, nitro: 1, ousadia: 1, ritmo: 1, ataque: [6.5, 9.5], recuo: [1.2, 2], folga: 5 },
   },
 

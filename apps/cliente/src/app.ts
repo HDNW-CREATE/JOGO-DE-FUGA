@@ -464,7 +464,6 @@ export class App implements AppUI {
       this.som.evento(e, p);
       this.painel?.evento(e, p);
       this.contador?.evento(e, p);
-      this.instrutor.evento(e, p);
       this.sentir(e.t, e.v === p.eu.id, e.b);
       if (e.t === "func" && !p.eu.fug && e.v !== p.eu.id && FUNCOES[e.a] !== "turbo" && FUNCOES[e.a] !== "blindagem") this.painel?.avisar(`${p.nomes.get(e.v) ?? ""}: ${T.funcoes.nomes[e.a] ?? ""}`, "info", "mensagem", 1.8, "radio" + e.v);
     }

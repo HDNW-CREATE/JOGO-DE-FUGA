@@ -22,8 +22,8 @@
   },
   "funcoes": {
     "titulo": "Escolha 4 funções", "ajuda": "Cada função gasta energia e tem tempo de recarga. Toda função tem um jeito de escapar.", "energia": "energia", "recarga": "recarga", "escapa": "Como o fugitivo escapa", "escolhidas": "Escolhidas", "salvar": "Salvar", "trocar": "Você já tem 4. Tire uma para colocar outra.",
-    "nomes": ["Turbo", "Toque de parada", "Tapete de pregos", "Bloqueio", "Helicóptero", "Drone", "Pulso eletrônico", "Gancho", "Reforço", "Barreira móvel", "Corredor verde", "Blindagem tática"],
-    "curtos": ["Turbo", "Toque", "Pregos", "Bloqueio", "Heli", "Drone", "Pulso", "Gancho", "Reforço", "Barreira", "Corredor", "Blindagem"],
+    "nomes": ["Turbo", "Toque de parada", "Tapete de pregos", "Bloqueio", "Helicóptero", "Drone", "Pulso eletrônico", "Gancho", "Reforço", "Barreira móvel", "Semáforo operacional", "Blindagem tática"],
+    "curtos": ["Turbo", "Toque", "Pregos", "Bloqueio", "Heli", "Drone", "Pulso", "Gancho", "Reforço", "Barreira", "Semáforo", "Blindagem"],
     "textos": [
       "Arrancada de 2,5 s até 270 km/h.",
       "Encosta na traseira de lado e faz o fugitivo rodar.",
@@ -57,7 +57,7 @@
     "trechos": ["Cerrado", "Serra", "Mata", "Ponte e cidade"],
     "cercoAlerta": ["", "Cerco em 50%: abra distância", "Cerco em 80%: fuja agora!"],
     "cercoPolicia": ["", "Cerco em 50%: continue colado", "Cerco em 80%: não solte!"],
-    "avisos": ["", "Viatura vai tocar na traseira: mude de faixa!", "Pregos à frente", "Bloqueio à frente: procure as setas", "Helicóptero no alto", "Drone vai apagar um item", "Pulso mirando: saia do quadrado", "Gancho: faça zigue-zague", "Reforço chegando", "Cavaletes caindo à frente", "Corredor verde: trânsito abrindo", ""],
+    "avisos": ["", "Viatura vai tocar na traseira: mude de faixa!", "Pregos à frente", "Bloqueio à frente: procure as setas", "Helicóptero no alto", "Drone vai apagar um item", "Pulso mirando: saia do quadrado", "Gancho: faça zigue-zague", "Reforço chegando", "Cavaletes caindo à frente", "Semáforo: só duas faixas livres", ""],
     "perigos": { "pedraCaindo": "Pedra caindo", "fio": "Choque: sem nitro por 2 s", "destruido": "Viatura destruída: volta em 4 s", "voltou": "De volta à perseguição", "oficina": "Oficina: carro reparado", "quase": "Passou raspando!", "vacuo": "Vácuo: nitro enchendo", "itemApagado": "O drone apagou um item", "escudo": "A blindagem segurou", "pregos": "Pneus furados", "reparou": "Carro reparado", "cheio": "Mochila cheia" },
     "acertou": "Acertou", "escapou": "Ele escapou", "escapei": "Você escapou",
     "negado": ["", "Falta energia", "Ainda recarregando", "Longe demais", "Sem lugar seguro para colocar"], "semItem": "Espaço vazio",
