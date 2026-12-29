@@ -212,8 +212,8 @@ export const B = {
    * comeco vale nos primeiros 20 segundos; depois cresce até `dano`. No online ninguém tem desconto.
    */
   aprendizado: {
-    facil: { comeco: 0.35, dano: 0.55 },
-    normal: { comeco: 0.5, dano: 0.8 },
+    facil: { comeco: 0.18, dano: 0.26 },
+    normal: { comeco: 0.3, dano: 0.42 },
     dificil: { comeco: 1, dano: 1 },
   },
 

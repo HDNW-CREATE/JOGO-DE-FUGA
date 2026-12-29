@@ -102,3 +102,17 @@ for (const canhoto of [false, true])
     await p.evaluate(() => (window as any).fuga.irMenu());
     for (const c of await caixas(p, ".tela button")) expect(c.x >= 47 && c.x + c.w <= 844 - 47, `menu: ${c.nome}`).toBe(true);
   });
+for (const celular of [false, true])
+  test(`setas de perigo no ${celular ? "celular" : "computador"}: três viaturas juntas, as três distâncias legíveis`, async ({ browser }) => {
+    for (const prefs of [{}, { daltonico: true }, { escala: 1.4 }]) {
+      const { p, cx } = await abrir(browser, celular ? { w: 667, h: 375, celular, prefs } : { w: 1366, h: 768, prefs });
+      await p.evaluate(() => (window as any).fuga.jogarSolo("fuga", "facil"));
+      await largar(p);
+      await p.evaluate(() => { const q = (window as any).fuga.partida; setInterval(() => { q.mundo.veiculos.filter((v: any) => !v.fug).forEach((v: any, i: number) => { v.s = v.as = q.eu.s - 111 - i * 9; v.x = v.ax = q.eu.x; }); }, 8); });
+      await p.waitForTimeout(900);
+      const l = (await caixas(p, ".seta")).filter((c) => /\d/.test(c.nome));
+      expect(l.length, JSON.stringify(prefs)).toBe(3);
+      expect(sobrepostas(l), JSON.stringify(prefs)).toEqual([]);
+      await cx.close();
+    }
+  });

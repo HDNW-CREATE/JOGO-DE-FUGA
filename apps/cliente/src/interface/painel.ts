@@ -272,9 +272,9 @@ export abstract class Painel {
   protected abstract desenhar(p: Partida): void;
   /** chamado quando a tela muda de tamanho ou as preferências mudam */
   arrumar(): void {
-    // letra maior ou tela mais estreita: as setas precisam de mais espaço entre si
+    // letra maior ou tela mais estreita: as setas precisam de mais espaço entre si; no modo daltônico elas têm um ícone
     const letra = parseFloat(document.documentElement.style.fontSize) || 16;
-    this.vaoSetas = Math.min(0.95, this.vaoBase * letra / Math.max(320, innerWidth));
+    this.vaoSetas = Math.min(0.95, this.vaoBase * (prefs.daltonico ? 1.42 : 1) * letra / Math.max(320, innerWidth));
   }
   protected daltonico(): boolean {
     return prefs.daltonico;
