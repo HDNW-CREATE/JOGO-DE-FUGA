@@ -241,8 +241,14 @@ export interface DadosResultado {
   deNovo: (() => void) | null; trocar: (() => void) | null; revanche: (() => void) | null; menu: () => void;
 }
 export function telaResultado(d: DadosResultado): Tela {
-  const { r } = d, venceu = r.vencedor === d.meuLado;
+  const { r } = d;
   const meu = r.linhas.find((l) => l.veiculo === d.euId);
+  // duelo: depois da segunda corrida, vence quem somou mais pontos nas duas
+  const rival = r.ultima && r.rodada === 2 ? r.linhas.find((l) => l.veiculo !== d.euId) : undefined;
+  const saldo = rival && meu ? meu.total - rival.total : 0;
+  const venceu = rival ? saldo > 0 : r.vencedor === d.meuLado;
+  const titulo = d.treino ? T.treino.fim : rival && saldo === 0 ? T.resultado.empate : venceu ? T.resultado.venceu : T.resultado.perdeu;
+  const frase = d.treino ? T.treino.fimTexto : rival && meu ? com(T.resultado.soma, { a: numero(meu.total), b: numero(rival.total) }) : (T.resultado.motivos as Record<string, string>)[r.motivo] ?? "";
   const numeros = h("div", { class: "res-num" },
     ...([[T.resultado.tempo, relogio(r.tempo)], [T.resultado.distancia, `${numero(r.distancia / 1000, 1)} ${T.geral.km}`], [T.resultado.pontos, numero(meu?.pontos ?? 0)], [T.resultado.fichas, `+${d.fichas}`]] as const).map(([t, v]) => h("div", {}, h("b", {}, v), h("span", {}, t))));
   const placar = h("div", { class: "tabela" }, ...r.linhas.map((l, i) => h("div", { class: "tl curta" + (l.veiculo === d.euId ? " eu" : "") }, h("b", {}, `${i + 1}º`), h("span", {}, l.apelido, l.robo ? h("small", {}, ` (${T.geral.robo.toLowerCase()})`) : null), h("span", {}, T.lado[l.lado]), h("span", {}, numero(l.total)))));
@@ -262,7 +268,7 @@ export function telaResultado(d: DadosResultado): Tela {
   (bs.firstElementChild as HTMLElement).dataset["foco"] = "";
   const el = h("div", { class: venceu || d.treino ? "venceu" : "perdeu" },
     h("div", { class: "res-foto" }, carro(d.meuLado === "policia" ? "viatura" : IMG_CUPE[progresso.visual.cor]!, "heroi")),
-    h("div", { class: "res-corpo" }, h("div", { class: "res-placa" }, h("h1", {}, d.treino ? T.treino.fim : venceu ? T.resultado.venceu : T.resultado.perdeu), h("p", {}, d.treino ? T.treino.fimTexto : (T.resultado.motivos as Record<string, string>)[r.motivo] ?? "")),
+    h("div", { class: "res-corpo" }, h("div", { class: "res-placa" }, h("h1", {}, titulo), h("p", {}, frase)),
       d.recorde ? h("p", { class: "recorde" }, ic("trofeu"), T.resultado.recorde) : null,
       numeros, r.linhas.length > 1 ? placar : null,
       ...d.completos.map((c) => h("p", { class: "recorde" }, ic("certo"), `${T.ajuda.ficha}: ${c}`)),

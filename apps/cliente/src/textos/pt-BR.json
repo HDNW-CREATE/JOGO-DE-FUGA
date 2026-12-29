@@ -5,7 +5,7 @@
   },
   "geral": {
     "voltar": "Voltar", "fechar": "Fechar", "continuar": "Continuar", "cancelar": "Cancelar", "sim": "Sim", "nao": "Não", "ligado": "Ligado", "desligado": "Desligado", "ok": "Certo",
-    "kmh": "km/h", "km": "km", "m": "m", "ms": "ms", "fichas": "fichas", "pontos": "pontos", "robo": "Robô", "voce": "você", "carregando": "Carregando a estrada", "toque": "Toque para começar", "tecla": "Clique ou aperte uma tecla para começar"
+    "kmh": "km/h", "km": "km", "m": "m", "ms": "ms", "fichas": "fichas", "pontos": "pontos", "robo": "Robô", "reforco": "Reforço", "voce": "você", "carregando": "Carregando a estrada", "toque": "Toque para começar", "tecla": "Clique ou aperte uma tecla para começar"
   },
   "abertura": { "chamada": "Quatro faixas, quatorze quilômetros e a polícia no retrovisor.", "erroGrafico": "Este navegador não conseguiu abrir os gráficos do jogo. Atualize o navegador ou tente o Chrome, o Edge, o Firefox ou o Safari mais novo.", "erroArquivo": "Um arquivo do jogo não carregou. Confira a conexão e tente de novo.", "tentar": "Tentar de novo" },
   "menu": {
@@ -71,7 +71,7 @@
   },
   "pausa": { "titulo": "Pausa", "continuar": "Continuar", "recomecar": "Recomeçar", "config": "Configurações", "sair": "Sair da corrida", "online": "A corrida online não para: um robô dirige enquanto este menu está aberto." },
   "resultado": {
-    "venceu": "Você venceu", "perdeu": "Você perdeu", "motivos": { "divisa": "O fugitivo cruzou a divisa.", "cerco": "O cerco fechou.", "destruido": "O carro em fuga não aguentou.", "parado": "O fugitivo parou e foi alcançado.", "desistiu": "A corrida foi encerrada." },
+    "venceu": "Você venceu", "perdeu": "Você perdeu", "empate": "Empate", "soma": "Soma das duas corridas: {a} a {b}.", "motivos": { "divisa": "O fugitivo cruzou a divisa.", "cerco": "O cerco fechou.", "destruido": "O carro em fuga não aguentou.", "parado": "O fugitivo parou e foi alcançado.", "desistiu": "A corrida foi encerrada." },
     "tempo": "Tempo", "distancia": "Distância", "pontos": "Pontos", "fichas": "Fichas", "recorde": "Novo recorde!", "deNovo": "Jogar de novo", "trocar": "Trocar de lado", "revanche": "Revanche", "esperandoRev": "Esperando os outros…", "menu": "Menu", "rodada2": "Agora os lados se invertem. Próxima corrida já vai começar.", "total": "Total", "placar": "Placar"
   },
   "ranking": { "titulo": "Ranking da semana", "vazio": "Ninguém correu online nesta semana. A primeira vaga está livre.", "sem": "O ranking precisa do servidor do jogo.", "nome": "Apelido", "pontos": "Pontos", "tempo": "Tempo", "distancia": "Distância", "resultado": "Resultado", "venceu": "Venceu", "perdeu": "Perdeu", "meus": "Seus recordes neste aparelho", "corridas": "Corridas", "vitorias": "Vitórias" },

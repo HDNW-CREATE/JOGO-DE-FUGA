@@ -239,6 +239,11 @@ export class Mundo {
   /** Tira resistência. Devolve o dano que entrou de verdade. */
   danificar(v: Veiculo, qtd: number, autor = -1, leve = false): number {
     if (v.inv > 0 || !v.vivo) return 0;
+    // corrida sozinho: quem está aprendendo sofre menos dano, e o começo é mais leve ainda
+    if (v.fug && !v.robo && this.op.modo === "fuga") {
+      const A = B.aprendizado[this.op.nivel ?? "normal"];
+      qtd *= A.comeco + (A.dano - A.comeco) * suave(20, 70, this.tempo);
+    }
     if (v.tBlind > 0 && qtd >= 5) {
       v.tBlind = 0;
       v.inv = 0.5;

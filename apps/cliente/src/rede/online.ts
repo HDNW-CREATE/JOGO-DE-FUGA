@@ -1,3 +1,4 @@
+import { T } from "../textos/texto.ts";
 import {
   B, Mundo, Veiculo, aplicarAmbiente, aplicarCarro, aplicarVeiculo, arredondar, empacotar, limitar, moverCarro, novoCarro,
   type Carro, type Comando, type Evento, type Fim, type Instantaneo, type MsgInicio, type MsgResultado, type TipoEvento,
@@ -66,11 +67,18 @@ export class Online implements Partida {
     for (const j of this.sala.estado.jogadores.values()) if (j.veiculo === id) return { cor: j.cor, roda: 0, faixa: 0, rastro: 0, adesivo: 0 };
     return null;
   }
-  private atualizarNomes(): void {
+  private assinatura = "";
+  /** Refaz a lista de nomes. Devolve true quando algum jogador mudou de lugar, nome ou cor. */
+  atualizarNomes(): boolean {
+    let nova = `${this.mundo.veiculos.length}`;
+    for (const j of this.sala.estado.jogadores.values()) nova += `|${j.veiculo}:${j.apelido}:${j.cor}`;
+    if (nova === this.assinatura) return false;
+    this.assinatura = nova;
     this.nomes.clear();
     for (const j of this.sala.estado.jogadores.values()) if (j.veiculo >= 0) this.nomes.set(j.veiculo, j.apelido);
     let n = 0;
-    for (const v of this.mundo.veiculos) if (!this.nomes.has(v.id)) this.nomes.set(v.id, v.reforco ? "Reforço" : `Robô ${++n}`);
+    for (const v of this.mundo.veiculos) if (!this.nomes.has(v.id)) this.nomes.set(v.id, v.reforco ? T.geral.reforco : `${T.geral.robo} ${++n}`);
+    return true;
   }
 
   // ---------------------------------------------------------------- chegou notícia

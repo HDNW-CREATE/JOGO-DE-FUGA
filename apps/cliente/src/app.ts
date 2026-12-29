@@ -115,11 +115,18 @@ export class App implements AppUI {
     barra.style.setProperty("--p", "1");
     texto.textContent = this.celular ? T.geral.toque : T.geral.tecla;
     inicio.classList.add("pronto");
+    // som e tela cheia só podem começar depois de um toque de verdade
+    const primeiroToque = (): void => {
+      removeEventListener("keydown", primeiroToque);
+      removeEventListener("click", primeiroToque);
+      this.som.acordar();
+      if (this.celular) this.telaCheia(true);
+    };
+    addEventListener("keydown", primeiroToque);
+    addEventListener("click", primeiroToque);
     const entrar = (): void => {
       removeEventListener("keydown", entrar);
       inicio.removeEventListener("click", entrar);
-      this.som.acordar();
-      if (this.celular) this.telaCheia(true);
       inicio.remove();
       if (antiga) {
         this.usarSala(antiga);
@@ -355,7 +362,13 @@ export class App implements AppUI {
       }));
       this.porTela(this.espera);
     };
-    s.aoEstado = () => { if (minha()) this.espera?.mudou(); };
+    s.aoEstado = () => {
+      if (!minha()) return;
+      this.espera?.mudou();
+      // com internet lenta, nomes e cores chegam depois da largada
+      const p = this.partida;
+      if (p instanceof Online && p.atualizarNomes()) this.porVisuais(p);
+    };
     s.aoInicio = (m: MsgInicio) => {
       if (!minha()) return;
       this.espera = null;

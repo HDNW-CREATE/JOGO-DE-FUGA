@@ -14,6 +14,7 @@ interface Bt { id: IdBotao; el: HTMLElement; aperta: () => void; solta: (dentro:
 
 /** Painel do celular: polegar esquerdo vira, polegar direito usa nitro, freio e itens. Vários toques ao mesmo tempo. */
 export class PainelCelular extends Painel {
+  protected override vaoSetas = 0.54;
   private vel: Campo; private resP: Prop; private resN: Campo; private resBaixa: Liga; private eneP: Prop; private apagado: Liga;
   private area = h("div", { class: "area-volante" });
   private pino = h("div", { class: "pino" }, ic("volante"));

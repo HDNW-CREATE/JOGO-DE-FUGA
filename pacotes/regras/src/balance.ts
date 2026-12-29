@@ -207,6 +207,16 @@ export const B = {
     dificil: { reacao: 0.18, erro: 0.2, poder: 1, visao: 2.7, nitro: 1, ousadia: 1, ritmo: 1, ataque: [6.5, 9.5], recuo: [1.2, 2], folga: 5 },
   },
 
+  /**
+   * Corrida sozinho: parte do dano que a pessoa recebe em cada nível.
+   * comeco vale nos primeiros 20 segundos; depois cresce até `dano`. No online ninguém tem desconto.
+   */
+  aprendizado: {
+    facil: { comeco: 0.35, dano: 0.55 },
+    normal: { comeco: 0.5, dano: 0.8 },
+    dificil: { comeco: 1, dano: 1 },
+  },
+
   /** Ajuste para partidas com menos viaturas: elas trabalham mais rápido. */
   porQuantidade: {
     energia: [1, 1.5, 1.2, 1], // multiplica a recarga de energia com 0, 1, 2 e 3 viaturas

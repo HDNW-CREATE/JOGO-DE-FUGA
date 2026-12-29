@@ -1,4 +1,4 @@
-import { ITENS } from "@fuga/regras";
+import { ITENS, limitar } from "@fuga/regras";
 import { ICONE_ITEM, caminho } from "../interface/icones.ts";
 import textos from "../textos/pt-BR.json";
 import type { Figura } from "./lote.ts";
@@ -7,6 +7,18 @@ import type { Figura } from "./lote.ts";
 export const LARG = 2048, ALT = 1536;
 const VERDE = "#0d5a38", VERDE_ESC = "#073a24", AMARELO = "#f7c51d", BRANCO = "#f4f4ec", PRETO = "#14181a", LARANJA = "#f28a1c";
 const T_PLACAS = 5;
+
+/** ruído suave em duas dimensões, de 0 a 1 */
+function nuvem(x: number, y: number, semente: number): number {
+  const i = Math.floor(x), j = Math.floor(y), a = x - i, b = y - j;
+  const u = a * a * (3 - 2 * a), v = b * b * (3 - 2 * b);
+  const n = (p: number, q: number) => {
+    let k = Math.imul(p ^ Math.imul(q, 374761393) ^ (semente * 1274126177), 668265263);
+    k = Math.imul(k ^ (k >>> 13), 1274126177);
+    return ((k ^ (k >>> 16)) >>> 0) / 4294967296;
+  };
+  return (n(i, j) * (1 - u) + n(i + 1, j) * u) * (1 - v) + (n(i, j + 1) * (1 - u) + n(i + 1, j + 1) * u) * v;
+}
 
 export interface Placas {
   tela: HTMLCanvasElement;
@@ -259,19 +271,27 @@ export function desenharPlacas(nomeDivisa = "DIVISA"): Placas {
     c.lineTo(x + w, y + h);
     c.closePath();
     c.clip();
-    const g = c.createLinearGradient(0, y, 0, y + h);
-    g.addColorStop(0, "#5f6b3c");
-    g.addColorStop(0.24, "#6a5b42");
-    g.addColorStop(1, "#4b3a2e");
-    c.fillStyle = g;
-    c.fillRect(x, y, w, h);
-    for (let k = 0; k < 170; k++) {
-      const a = (k * 0.618) % 1, b = (k * 0.381) % 1;
-      c.fillStyle = b < 0.35 ? `rgba(${40 + (k % 5) * 12},${66 + (k % 7) * 9},28,.55)` : `rgba(${k % 2 ? 0 : 190},${k % 2 ? 0 : 150},${k % 2 ? 0 : 110},.13)`;
-      c.beginPath();
-      c.ellipse(x + a * w, y + b * h, 6 + (k % 6) * 4, 3 + (k % 5) * 3, (k % 7) * 0.4, 0, 7);
-      c.fill();
-    }
+    // pedra cortada ponto a ponto: camadas inclinadas e capim descendo do alto
+    const im = new ImageData(w, h);
+    for (let j = 0; j < h; j++)
+      for (let i = 0; i < w; i++) {
+        const u = i / w, topo = (1 - (Math.sin(Math.PI * (0.13 + u * 0.74)) * 0.92 + 0.04)) * h;
+        const n1 = nuvem(i / 46, j / 30, 1), n2 = nuvem(i / 15, j / 8, 2), n3 = nuvem(i / 4, j / 3, 3);
+        const camada = nuvem((i + j * 0.5) / 60, (j - i * 0.12) / 5, 4);
+        const b = (0.52 + n1 * 0.34 + n2 * 0.22 + n3 * 0.12 + (camada - 0.5) * 0.30) * (1 - (j / h) * 0.16);
+        const verde = limitar((26 + n1 * 62 + n2 * 26 - (j - topo) * 1.15) / 22, 0, 1);
+        const vb = 0.55 + n2 * 0.45 + n3 * 0.35;
+        const q = (j * w + i) * 4;
+        im.data[q] = 122 * b * (1 - verde) + 66 * vb * verde;
+        im.data[q + 1] = 92 * b * (1 - verde) + 78 * vb * verde;
+        im.data[q + 2] = 70 * b * (1 - verde) + 38 * vb * verde;
+        im.data[q + 3] = 255;
+      }
+    const pedra = document.createElement("canvas");
+    pedra.width = w;
+    pedra.height = h;
+    pedra.getContext("2d")!.putImageData(im, 0, 0);
+    c.drawImage(pedra, x, y);
     c.restore();
     const cx = x + w / 2, lb = 9.3 * m, ab = 6.7 * m;
     c.fillStyle = "#8d877b";
@@ -283,6 +303,8 @@ export function desenharPlacas(nomeDivisa = "DIVISA"): Placas {
     c.lineTo(cx + lb + 1.4 * m, y + h - ab * 0.8);
     c.lineTo(cx + lb + 1.4 * m, y + h);
     c.fill();
+    c.fillStyle = "rgba(0,0,0,.10)";
+    for (let k = 0; k < 26; k++) c.fillRect(cx - lb * 0.72 + ((k * 0.618) % 1) * lb * 1.44, y + h - ab - 1.3 * m, 1 + (k % 3), 5 + (k % 5) * 3);
     c.fillStyle = "#c9c2b2";
     c.fillRect(cx - lb * 0.72, y + h - ab - 1.3 * m, lb * 1.44, 3);
     c.globalCompositeOperation = "destination-out";

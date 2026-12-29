@@ -14,6 +14,9 @@ export class Vaga {
   private enche: Prop;
   private vazia: Liga; private pronta: Liga; private semEnergia: Liga; private pisca: Liga;
   private codigo = -99;
+  private vez = 0;
+  private pode = 1;
+  private recarregava = false;
   constructor(tag: "div" | "button", classe: string, readonly tecla: HTMLElement | null) {
     this.desenho = ic("nitro");
     const n = h("span", { class: "vaga-nome" });
@@ -46,7 +49,9 @@ export class Vaga {
   funcao(m: Mundo, v: Veiculo, i: number): void {
     const f = [v.func0, v.func1, v.func2, v.func3][i]!, r = [v.rec0, v.rec1, v.rec2, v.rec3][i]!;
     this.trocar(100 + f, ICONE_FUNCAO[f]!, T.funcoes.curtos[f]!);
-    const pode = podeUsar(m, v, i);
+    // a regra completa é pesada: consulta umas 8 vezes por segundo
+    if (this.vez-- <= 0 || r > 0 !== this.recarregava) { this.vez = 7; this.recarregava = r > 0; this.pode = podeUsar(m, v, i); }
+    const pode = this.pode;
     this.vazia.por(false);
     this.pronta.por(pode === 0);
     this.semEnergia.por(v.energia < custo(f));
@@ -64,7 +69,7 @@ class Seta {
   private o = new Prop(this.el, "opacity");
   private perto = new Liga(this.el, "perto");
   mostrar(x: number, dist: number): void {
-    this.x.por(`${Math.round(50 + limitar(x, -1, 1) * 30)}%`);
+    this.x.por(`${Math.round(50 + limitar(x, -1.3, 1.3) * 30)}%`);
     this.d.texto(Math.max(0, Math.round(dist)));
     this.o.por(1);
     this.perto.por(dist < 14);
@@ -82,6 +87,10 @@ export abstract class Painel {
   protected cerco = h("div", { class: "cerco" });
   protected avisos = h("div", { class: "avisos", role: "status", "aria-live": "polite" });
   protected setas = h("div", { class: "setas" });
+  private perigoX = new Float32Array(4);
+  private perigoD = new Float32Array(4);
+  /** distância mínima entre duas setas (a faixa inteira vai de -1 a 1) */
+  protected vaoSetas = 0.3;
   protected mapa = h("div", { class: "mapa" });
   protected grande = h("div", { class: "contagem", "aria-live": "assertive" });
   protected redeEl = h("div", { class: "rede" }, ic("conexao"), h("b"));
@@ -211,13 +220,25 @@ export abstract class Painel {
     } else if (this.contagemAntes < 0) this.grande.hidden = true;
     // setas de perigo
     let i = 0;
+    const ps = this.perigoX, pd = this.perigoD;
     for (const v of m.veiculos) {
       if (v === eu || !v.vivo || i >= 4 || v.lado === eu.lado) continue;
       const d = eu.s - v.s;
       if (d < 1.5 || d > 130) continue;
-      this.listaSetas[i++]!.mostrar((v.x - eu.x) / 7, d - 4.6);
+      // guarda em ordem, da esquerda para a direita
+      let k = i++;
+      const x = limitar((v.x - eu.x) / 7, -1, 1);
+      while (k > 0 && ps[k - 1]! > x) { ps[k] = ps[k - 1]!; pd[k] = pd[k - 1]!; k--; }
+      ps[k] = x;
+      pd[k] = d - 4.6;
     }
-    for (; i < 4; i++) this.listaSetas[i]!.esconder();
+    // viaturas lado a lado: as setas se afastam para dar para ler as duas distâncias
+    for (let volta = 0; volta < 3; volta++)
+      for (let k = 1; k < i; k++) {
+        const falta = this.vaoSetas - (ps[k]! - ps[k - 1]!);
+        if (falta > 0) { ps[k - 1]! -= falta / 2; ps[k]! += falta / 2; }
+      }
+    for (let k = 0; k < 4; k++) if (k < i) this.listaSetas[k]!.mostrar(ps[k]!, pd[k]!); else this.listaSetas[k]!.esconder();
     // mapa do percurso
     const L = m.pista.comprimento, f = m.fugitivo;
     const frente = f ?? eu;
