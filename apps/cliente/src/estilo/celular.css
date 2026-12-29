@@ -4,10 +4,10 @@
 .p-celular .estado { position: absolute; left: calc(.7rem + var(--sa-e)); top: calc(.5rem + var(--sa-c)); display: flex; align-items: center; gap: .9rem; }
 .p-celular .vel-n { font-size: 2.9rem; min-width: 4.6rem; text-align: center; }
 .p-celular .vel span { font-size: .85rem; }
-.p-celular .barras { display: grid; gap: .45rem; width: 11.5rem; }
+.p-celular .barras { display: grid; gap: .45rem; width: min(11.5rem, calc(35.5vw - 6.3rem)); }
 .p-celular .barra { font-size: 1.05rem; gap: .35rem; }
 .p-celular .barra .trilho { height: .6rem; }
-.p-celular .mapa { position: absolute; right: calc(5.8rem + var(--sa-d)); top: calc(.6rem + var(--sa-c)); width: min(13rem, 21vw); display: grid; gap: .7rem; }
+.p-celular .mapa { position: absolute; right: calc(var(--pausa, 5.8rem) + var(--sa-d)); top: calc(.6rem + var(--sa-c)); width: min(13rem, 21vw); display: grid; gap: .7rem; }
 .p-celular .mapa-alvo { justify-content: flex-end; }
 .p-celular .mapa-alvo b { font-size: 1.5rem; }
 .p-celular .via { position: relative; height: .5rem; background: rgba(28, 31, 34, .8); box-shadow: 0 0 0 .1rem rgba(244, 243, 236, .7); }
@@ -30,14 +30,14 @@
 
 .area-volante { position: absolute; left: 0; bottom: 0; width: 46%; height: 64%; }
 .canhoto .area-volante { left: auto; right: 0; }
-.trilho-volante { position: absolute; left: calc(1.5rem + var(--sa-e)); bottom: calc(1.6rem + var(--sa-b)); width: 15rem; height: 4.5rem; display: flex; align-items: center; justify-content: space-between; padding: 0 .8rem; background: rgba(20, 23, 26, .42); clip-path: polygon(1.2rem 0, calc(100% - 1.2rem) 0, 100% 50%, calc(100% - 1.2rem) 100%, 1.2rem 100%, 0 50%); color: rgba(244, 243, 236, .85); }
+.trilho-volante { position: absolute; left: calc(1.5rem + var(--sa-e)); bottom: calc(var(--k, 1) * 22px + var(--sa-b)); width: calc(var(--k, 1) * 203px); height: calc(var(--k, 1) * 61px); display: flex; align-items: center; justify-content: space-between; padding: 0 .8rem; background: rgba(20, 23, 26, .42); clip-path: polygon(1.2rem 0, calc(100% - 1.2rem) 0, 100% 50%, calc(100% - 1.2rem) 100%, 1.2rem 100%, 0 50%); color: rgba(244, 243, 236, .85); }
 .canhoto .trilho-volante { left: auto; right: calc(1.5rem + var(--sa-d)); }
 .trilho-volante > .icone .ic { width: 1.9rem; height: 1.9rem; }
-.pino { display: grid; place-items: center; width: 4.1rem; height: 4.1rem; color: var(--branco); }
-.pino .ic { width: 3.9rem; height: 3.9rem; }
+.pino { display: grid; place-items: center; width: calc(var(--k, 1) * 55px); height: calc(var(--k, 1) * 55px); color: var(--branco); }
+.pino .ic { width: calc(var(--k, 1) * 53px); height: calc(var(--k, 1) * 53px); }
 .ativa .pino { color: var(--amarelo); }
 [data-direcao="lados"] .pino { display: none; }
-[data-direcao="lados"] .trilho-volante { background: linear-gradient(90deg, rgba(20, 23, 26, .5) 49.4%, transparent 49.4% 50.6%, rgba(20, 23, 26, .5) 50.6%); width: 18rem; height: 5.6rem; }
+[data-direcao="lados"] .trilho-volante { background: linear-gradient(90deg, rgba(20, 23, 26, .5) 49.4%, transparent 49.4% 50.6%, rgba(20, 23, 26, .5) 50.6%); width: calc(var(--k, 1) * 243px); height: calc(var(--k, 1) * 63px); }
 [data-direcao="lados"] .trilho-volante > .icone .ic { width: 3rem; height: 3rem; }
 [data-direcao="lados"] .esq .trilho-volante > .icone:first-child, [data-direcao="lados"] .dir .trilho-volante > .icone:last-child { color: var(--amarelo); }
 [data-direcao="inclinacao"] .trilho-volante { opacity: .35; }

@@ -124,7 +124,9 @@ export class App implements AppUI {
     };
     addEventListener("keydown", primeiroToque);
     addEventListener("click", primeiroToque);
-    const entrar = (): void => {
+    const entrar = (e?: Event): void => {
+      // sem isto, o mesmo Enter já apertaria o primeiro botão do menu
+      e?.preventDefault();
       removeEventListener("keydown", entrar);
       inicio.removeEventListener("click", entrar);
       inicio.remove();
@@ -188,6 +190,7 @@ export class App implements AppUI {
     const l = innerWidth, a = innerHeight;
     const k = this.celular ? Math.max(12, 13.5 * escalaCelular(l, a) / Math.max(1, prefs.escala)) * prefs.escala : Math.max(11, Math.min(32, 18 * Math.min(l / 1600, a / 900))) * prefs.escala;
     document.documentElement.style.fontSize = `${k.toFixed(2)}px`;
+    document.documentElement.classList.toggle("justo", !this.celular && l < k * 72);
     const s = getComputedStyle(document.documentElement);
     this.cena.topoRetro = Math.max(0.012, (parseFloat(s.getPropertyValue("--sa-c")) || 0) / a + (this.celular ? 0.012 : 0.015));
     this.cena.medir(l, a);

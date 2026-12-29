@@ -34,6 +34,10 @@ export function padraoDe(id: IdBotao, fug: boolean): Padrao {
 export function escalaCelular(l: number, a: number): number {
   return Math.max(0.94, Math.min(1.5, a / 372, l / 690)) * Math.max(1, prefs.escala);
 }
+/** o mesmo para os botões, parando de crescer quando uma coluna encostaria no botão de pausa ou no volante */
+export function escalaBotoes(l: number, a: number): number {
+  return Math.min(escalaCelular(l, a), Math.max(0.94, (a - 4) / 314));
+}
 export function lugar(id: IdBotao, fug: boolean): PosBotao & Padrao {
   const p = padraoDe(id, fug), g = prefs.botoes[(fug ? "f:" : "p:") + id];
   return { ...p, x: g?.x ?? p.x, y: g?.y ?? p.y, e: g?.e ?? 1 };

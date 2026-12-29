@@ -91,6 +91,7 @@ export abstract class Painel {
   private perigoD = new Float32Array(4);
   /** distância mínima entre duas setas (a faixa inteira vai de -1 a 1) */
   protected vaoSetas = 0.3;
+  protected vaoBase = 26.6;
   protected mapa = h("div", { class: "mapa" });
   protected grande = h("div", { class: "contagem", "aria-live": "assertive" });
   protected redeEl = h("div", { class: "rede" }, ic("conexao"), h("b"));
@@ -270,7 +271,11 @@ export abstract class Painel {
   }
   protected abstract desenhar(p: Partida): void;
   /** chamado quando a tela muda de tamanho ou as preferências mudam */
-  arrumar(): void { /* cada painel faz o seu */ }
+  arrumar(): void {
+    // letra maior ou tela mais estreita: as setas precisam de mais espaço entre si
+    const letra = parseFloat(document.documentElement.style.fontSize) || 16;
+    this.vaoSetas = Math.min(0.95, this.vaoBase * letra / Math.max(320, innerWidth));
+  }
   protected daltonico(): boolean {
     return prefs.daltonico;
   }

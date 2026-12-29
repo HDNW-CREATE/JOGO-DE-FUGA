@@ -3,7 +3,7 @@ import { T } from "../../textos/texto.ts";
 import { botao, h, ic } from "../dom.ts";
 import { opcoes } from "../pecas.ts";
 import type { Tela } from "../telas.ts";
-import { escalaCelular, lugar, padraoDe, type IdBotao } from "./botoes.ts";
+import { escalaBotoes, lugar, padraoDe, type IdBotao } from "./botoes.ts";
 
 const ICONES: Record<IdBotao, string> = { nitro: "nitro", freio: "freio", u0: "nitro", u1: "blindagem", u2: "fumaca", u3: "pregos", tras: "olharTras", sirene: "sirene", holofote: "holofote", mensagem: "mensagem", pausa: "pausa" };
 const DA_FUGA: IdBotao[] = ["nitro", "freio", "u0", "u1", "u2", "tras", "pausa"];
@@ -15,7 +15,7 @@ export function telaEditor(volta: () => void): Tela {
   const palco = h("div", { class: "palco" });
   const chaveDe = (id: IdBotao): string => (fug ? "f:" : "p:") + id;
   const desenhar = (): void => {
-    const k = escalaCelular(innerWidth, innerHeight);
+    const k = escalaBotoes(innerWidth, innerHeight);
     palco.replaceChildren(...(fug ? DA_FUGA : DA_POLICIA).map((id) => {
       const l = lugar(id, fug), d = Math.max(56, l.d * l.e * k), dir = (l.canto === "dir") !== prefs.canhoto;
       const nome = id.startsWith("u") ? `${Number(id[1]) + 1}` : id === "nitro" ? T.corrida.nitro : id === "freio" ? T.corrida.freio : (T.corrida as unknown as Record<string, string>)[id] ?? id;

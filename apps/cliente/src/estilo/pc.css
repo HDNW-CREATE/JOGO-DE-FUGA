@@ -57,7 +57,7 @@
 .vaga.placa.mini { width: 4.4rem; height: 2.8rem; }
 .vaga.placa.mini .ic { width: 1.7rem; height: 1.7rem; }
 
-.p-pc .vagas { position: absolute; left: 50%; bottom: calc(2.55rem + var(--sa-b)); transform: translateX(-50%); display: flex; gap: .4rem; }
+.p-pc .vagas { position: absolute; left: min(50%, calc(100% - 35.6rem)); bottom: calc(2.55rem + var(--sa-b)); transform: translateX(-50%); display: flex; gap: .4rem; }
 .p-pc .mapa { position: absolute; left: calc(1.5rem + var(--sa-e)); top: 20%; height: 46%; width: 7rem; display: grid; grid-template-rows: auto 1fr; gap: .5rem; }
 .mapa-alvo { display: flex; align-items: baseline; gap: .3rem; font-weight: 700; }
 .mapa-alvo .icone { align-self: center; color: var(--amarelo); }
@@ -81,6 +81,9 @@
 .quadro .vel { margin-bottom: .5rem; }
 .vel span { font-size: 1rem; font-weight: 600; color: #dfe3dc; }
 .extras { position: absolute; left: calc(1.5rem + var(--sa-e)); bottom: calc(1.1rem + var(--sa-b)); display: flex; gap: .45rem; }
+/* interface grande em tela pequena: os botões da polícia sobem para as funções caberem embaixo */
+.justo .extras { bottom: calc(5.4rem + var(--sa-b)); }
+.justo .falas { bottom: calc(10rem + var(--sa-b)); }
 .extra { display: grid; justify-items: center; gap: .3rem; padding: .5rem .8rem; background: var(--vidro); clip-path: var(--chanfro); color: #c3c8c1; }
 .extra .ic { width: 1.7rem; height: 1.7rem; }
 .extra.ligado { color: var(--amarelo); }

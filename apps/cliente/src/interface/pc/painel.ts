@@ -62,6 +62,7 @@ export class PainelPC extends Painel {
     this.arrumar();
   }
   override arrumar(): void {
+    super.arrumar();
     (["uso1", "uso2", "uso3", "uso4"] as const).forEach((a, i) => (this.teclas[i]!.textContent = nomeTecla(prefs.teclas[a][0])));
     const k = this.extra.querySelectorAll("kbd");
     (["sirene", "holofote", "mensagem"] as const).forEach((a, i) => (k[i]!.textContent = nomeTecla(prefs.teclas[a][0])));
