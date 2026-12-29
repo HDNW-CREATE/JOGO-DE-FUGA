@@ -20,7 +20,7 @@ app.abrir().catch((e: unknown) => {
   console.error(e);
   const i = document.getElementById("inicio");
   if (!i) return;
-  const arquivo = /\d{3}$|fetch|load|network/i.test(String((e as Error)?.message));
+  const arquivo = /\d{3}$|fetch|load|network|abort|decode/i.test(String((e as Error)?.message));
   i.querySelector(".carga-t")!.textContent = arquivo ? T.abertura.erroArquivo : T.abertura.erroGrafico;
   const b = document.createElement("button");
   b.className = "bt forte";

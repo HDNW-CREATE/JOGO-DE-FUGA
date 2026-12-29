@@ -108,14 +108,19 @@ export class Carregador {
     let erro: unknown;
     for (let t = 0; t < 3; t++) {
       const antes = this.baixado;
+      // conexão muda por 15 segundos: desiste desta vez e tenta de novo
+      const corte = new AbortController();
+      let vigia = setTimeout(() => corte.abort(), 15000);
       try {
-        const r = await fetch(this.base + arquivo);
+        const r = await fetch(this.base + arquivo, { signal: corte.signal });
         if (!r.ok || !r.body) throw new Error(`${arquivo}: ${r.status}`);
         const leitor = r.body.getReader();
         const partes: Uint8Array<ArrayBuffer>[] = [];
         for (;;) {
           const { done, value } = await leitor.read();
           if (done) break;
+          clearTimeout(vigia);
+          vigia = setTimeout(() => corte.abort(), 15000);
           partes.push(value as Uint8Array<ArrayBuffer>);
           this.baixado += value.length;
           this.aoAvancar(Math.min(1, this.baixado / Math.max(1, this.total)));
@@ -125,6 +130,8 @@ export class Carregador {
         erro = e;
         this.baixado = antes;
         await new Promise((ok) => setTimeout(ok, 400 * (t + 1)));
+      } finally {
+        clearTimeout(vigia);
       }
     }
     throw erro;

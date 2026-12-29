@@ -1,8 +1,12 @@
 /**
  * Joga partidas inteiras entre robôs do mesmo nível e mostra quem venceu.
  * Uso: npx tsx testes/equilibrio.ts [partidas] [nivel|todos] [viaturas]
+ * Para sortear outras pistas: SORTE=100 npx tsx testes/equilibrio.ts
  */
-import { Mundo, Pista, Sorteio, type Nivel } from "../pacotes/regras/src/index.ts";
+import { execFile } from "node:child_process";
+import { cpus } from "node:os";
+import { promisify } from "node:util";
+import { Mundo, Sorteio, type Nivel } from "../pacotes/regras/src/index.ts";
 
 export interface Resultado { fugitivo: number; total: number; motivos: Record<string, number>; tempo: number; distancia: number; pontosF: number; pontosP: number }
 
@@ -41,16 +45,31 @@ export function serie(qtd: number, nivel: Nivel, viaturas: number, base = 1): Re
   }
   return r;
 }
-if (process.argv[1]?.endsWith("equilibrio.ts")) {
-  void Pista;
-  const qtd = Number(process.argv[2] ?? 200);
-  const niveis: Nivel[] = !process.argv[3] || process.argv[3] === "todos" ? ["facil", "normal", "dificil"] : [process.argv[3] as Nivel];
-  const vs = process.argv[4] ? [Number(process.argv[4])] : [3];
-  for (const n of niveis)
-    for (const v of vs) {
-      const t = Date.now();
-      const r = serie(qtd, n, v);
-      console.log(`${n.padEnd(8)} ${v} viatura(s): fugitivo venceu ${((100 * r.fugitivo) / r.total).toFixed(1)}% de ${r.total} | média ${r.tempo.toFixed(0)} s, ${r.distancia.toFixed(0)} m |`,
-        JSON.stringify(r.motivos), `| pontos F ${r.pontosF.toFixed(0)} P ${r.pontosP.toFixed(0)} | ${((Date.now() - t) / 1000).toFixed(1)} s`);
+/** divide as partidas entre os processadores do computador e soma tudo */
+async function emPartes(qtd: number, niveis: Nivel[], viaturas: number, inicio: number): Promise<void> {
+  const parte = 25, fila = niveis.flatMap((n) => Array.from({ length: Math.ceil(qtd / parte) }, (_, i) => ({ n, base: inicio + i + 1, q: Math.min(parte, qtd - i * parte) })));
+  const soma = new Map<Nivel, Resultado[]>(niveis.map((n) => [n, []]));
+  const t = Date.now();
+  await Promise.all(Array.from({ length: Math.max(1, Math.min(8, cpus().length)) }, async () => {
+    for (let f = fila.shift(); f; f = fila.shift()) {
+      const { stdout } = await promisify(execFile)(process.execPath, ["--import", "tsx", process.argv[1]!, String(f.q), f.n, String(viaturas), String(f.base)]);
+      soma.get(f.n)!.push(JSON.parse(stdout) as Resultado);
     }
+  }));
+  let ruim = false;
+  for (const [n, l] of soma) {
+    const total = l.reduce((a, r) => a + r.total, 0), fug = l.reduce((a, r) => a + r.fugitivo, 0), media = (k: "tempo" | "distancia" | "pontosF" | "pontosP") => (l.reduce((a, r) => a + r[k] * r.total, 0) / total).toFixed(0);
+    const motivos: Record<string, number> = {};
+    for (const r of l) for (const [k, v] of Object.entries(r.motivos)) motivos[k] = (motivos[k] ?? 0) + v;
+    const taxa = (100 * fug) / total, ok = taxa >= 40 && taxa <= 60;
+    ruim ||= !ok;
+    console.log(`${ok ? "certo" : "FORA "} ${n.padEnd(8)} fugitivo venceu ${taxa.toFixed(1)}% de ${total} | média ${media("tempo")} s, ${media("distancia")} m |`, JSON.stringify(motivos), `| pontos: fugitivo ${media("pontosF")}, polícia ${media("pontosP")}`);
+  }
+  console.log(`em ${((Date.now() - t) / 1000).toFixed(0)} s; o esperado é de 40% a 60%`);
+  if (ruim) process.exitCode = 1;
+}
+if (process.argv[1]?.endsWith("equilibrio.ts")) {
+  const [, , q, n, v, base] = process.argv;
+  if (base) console.log(JSON.stringify(serie(Number(q), n as Nivel, Number(v), Number(base))));
+  else await emPartes(Number(q ?? 200), !n || n === "todos" ? ["facil", "normal", "dificil"] : [n as Nivel], Number(v ?? 3), Number(process.env.SORTE ?? 0));
 }

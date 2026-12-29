@@ -88,7 +88,10 @@ export class App implements AppUI {
     };
     const vivo = servidorVivo();
     await document.fonts.load('700 40px "Barlow Condensed"').catch(() => undefined);
-    await this.cena.abrir(this.canvas, this.opCena(), car);
+    await this.cena.abrir(this.canvas, this.opCena(), car).catch((e: unknown) => {
+      car.aoAvancar = () => undefined; // o aviso de erro não pode ser apagado pela porcentagem
+      throw e;
+    });
     this.temServidor = await vivo;
     this.canvas.addEventListener("webglcontextlost", (e) => {
       e.preventDefault();
